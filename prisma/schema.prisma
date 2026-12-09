@@ -23,6 +23,7 @@ enum RequestState {
   PENDING
   IN_REVIEW
   RETURNED
+  AWAITING_SECOND_APPROVAL
   APPROVED
   REJECTED
   WITHDRAWN
@@ -37,6 +38,7 @@ model User {
   sessions     Session[]
   submitted    Request[]        @relation("Requester")
   claimed      Request[]        @relation("Reviewer")
+  secondDecisions Request[]     @relation("SecondReviewer")
   history      RequestHistory[]
 }
 
@@ -59,6 +61,9 @@ model Request {
   requester      User             @relation("Requester", fields: [requesterId], references: [id])
   reviewerId     Int?
   reviewer       User?            @relation("Reviewer", fields: [reviewerId], references: [id])
+  firstApprovedAt DateTime?
+  secondReviewerId Int?
+  secondReviewer User?            @relation("SecondReviewer", fields: [secondReviewerId], references: [id])
   decisionReason String?
   createdAt      DateTime         @default(now())
   updatedAt      DateTime         @updatedAt
@@ -67,6 +72,7 @@ model Request {
 
   @@index([requesterId])
   @@index([reviewerId])
+  @@index([secondReviewerId])
   @@index([state])
 }
 

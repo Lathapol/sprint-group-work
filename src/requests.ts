@@ -3,7 +3,7 @@ import { Router, RequestHandler, Response } from 'express';
 import { requestFilters } from './request-filters';
 
 const users = { select: { id: true, username: true } } as const;
-const people = { requester: users, reviewer: users } as const;
+const people = { requester: users, reviewer: users, secondReviewer: users } as const;
 const categories = Object.values(Category);
 const maxId = 2147483647;
 
@@ -151,15 +151,21 @@ export function requestRoutes(db: PrismaClient, authenticate: RequestHandler, re
         return;
       }
       const result = await db.$transaction(async (tx) => {
+        const highValueApproval = target === 'APPROVED' && !claiming;
+        const row = highValueApproval ? await tx.request.findUnique({ where: { id } }) : null;
+        const needsSecond = Boolean(row && new Prisma.Decimal(row.amount).greaterThanOrEqualTo('50000.00'));
+        const nextState = needsSecond ? 'AWAITING_SECOND_APPROVAL' : target;
         const update = await tx.request.updateMany({
           where: { id, state: from, reviewerId: claiming ? null : actorId, requesterId: { not: actorId } },
           data: claiming
             ? { state: target, reviewerId: actorId }
-            : { state: target, decisionReason: reason, decidedAt: target === 'RETURNED' ? null : new Date() },
+            : target === 'APPROVED' && needsSecond
+              ? { state: nextState, firstApprovedAt: new Date(), decidedAt: null, decisionReason: null }
+              : { state: nextState, decisionReason: reason, decidedAt: target === 'RETURNED' ? null : new Date(), firstApprovedAt: null, secondReviewerId: null },
         });
         if (update.count === 1) {
           await tx.requestHistory.create({
-            data: { requestId: id, actorId, fromState: from, toState: target, reason },
+            data: { requestId: id, actorId, fromState: from, toState: nextState, reason: needsSecond ? 'First approval recorded; distinct second approval required.' : reason },
           });
           return { data: await tx.request.findUniqueOrThrow({ where: { id }, include: people }) };
         }
@@ -182,6 +188,39 @@ export function requestRoutes(db: PrismaClient, authenticate: RequestHandler, re
   router.post('/:id/approve', reviewerOnly, requireJson, transition('APPROVED'));
   router.post('/:id/reject', reviewerOnly, requireJson, transition('REJECTED'));
   router.post('/:id/return', reviewerOnly, requireJson, transition('RETURNED'));
+
+  function secondDecision(target: 'APPROVED' | 'REJECTED'): RequestHandler {
+    return async (req, res) => {
+      const id: number = res.locals.requestId;
+      const actorId: number = res.locals.user.id;
+      const rawReason: unknown = req.body?.reason;
+      const reason = trimmed(rawReason) || null;
+      if ((rawReason != null && typeof rawReason !== 'string') || (target === 'REJECTED' && !reason)) {
+        error(res, 400, 'INVALID_INPUT', 'Enter a valid decision reason.', { reason: 'Enter a reason.' });
+        return;
+      }
+      const result = await db.$transaction(async tx => {
+        const update = await tx.request.updateMany({
+          where: { id, state: 'AWAITING_SECOND_APPROVAL', amount: { gte: new Prisma.Decimal('50000.00') },
+            reviewerId: { not: actorId }, requesterId: { not: actorId } },
+          data: { state: target, secondReviewerId: actorId, decisionReason: reason, decidedAt: new Date() },
+        });
+        if (update.count === 1) {
+          await tx.requestHistory.create({ data: { requestId: id, actorId, fromState: 'AWAITING_SECOND_APPROVAL', toState: target, reason } });
+          return { data: await tx.request.findUniqueOrThrow({ where: { id }, include: people }) };
+        }
+        const current = await tx.request.findUnique({ where: { id } });
+        if (!current) return { status: 404, code: 'NOT_FOUND', message: 'Request not found.' } as const;
+        if (current.state === 'AWAITING_SECOND_APPROVAL' && (current.requesterId === actorId || current.reviewerId === actorId))
+          return { status: 403, code: 'FORBIDDEN', message: 'A different Reviewer must make the second decision.' } as const;
+        return { status: 409, code: 'INVALID_TRANSITION', message: 'The request is no longer awaiting a second decision.' } as const;
+      });
+      if (result.data) res.json({ data: result.data });
+      else error(res, result.status, result.code, result.message);
+    };
+  }
+  router.post('/:id/second-approve', reviewerOnly, requireJson, secondDecision('APPROVED'));
+  router.post('/:id/second-reject', reviewerOnly, requireJson, secondDecision('REJECTED'));
 
   function ownerUpdate(resubmit: boolean): RequestHandler {
     return async (req, res) => {

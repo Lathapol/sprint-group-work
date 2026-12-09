@@ -1,6 +1,6 @@
 # Shared engineering and test rules
 
-Contract version 0.1, 24 November 2026. Drafted before implementation; pending teammate review. Actual new-feature tests have **not run**, and all AC below are planned, not accepted. Requirement references use the existing SRS; historical Sprint 1 contract remains intact.
+Contract version 0.2, 9 December 2026. F-09 implementation and local tests are available on PR #113 for teammate review; this does not claim teammate acceptance or deployed/live verification. F-10/F-11 remain separately tracked. Requirement references use the existing SRS; historical Sprint 1 contract remains intact.
 
 JSON success envelope `{ data: ... }`; errors `{ error: { code, message, fields? } }`. Existing session/role middleware remains authoritative. Every protected endpoint: anonymous/expired 401, wrong role 403, another Requester's private record 404, unknown ID 404, invalid input 400, state/race conflict 409. Run role/ownership checks before private-data reads or mutations; no passwords/hashes/cookies in resources or logs. Unexpected 500 remains generic.
 
@@ -10,7 +10,7 @@ Each feature DoD: all its AC implemented; meaningful planned unit/API/DB/UI veri
 
 # Sprint 3 contracts
 
-All remaining baseline features F-09/F-10/F-11 are specified below. F-10 is proposed meaningful working progress for Deliverable 2; F-09/F-11 remain planned until actual implementation/verification. No empty screen or unexecuted test counts as checkpoint progress.
+All remaining baseline features F-09/F-10/F-11 are specified below. F-09 is implemented and locally verified on PR #113; F-10 is implemented and F-11 remains incomplete. A PR is not equivalent to teammate review, merge, deployment or independent acceptance.
 
 ## F-09 Second-stage approval
 
@@ -20,14 +20,14 @@ Workflow/API: first assigned Reviewer uses existing approve. Below 50,000 -> APP
 
 Data: migration adds AWAITING_SECOND_APPROVAL enum, firstApprovedAt nullable, secondReviewerId nullable relation/index, consistency checks. Existing terminal rows stay unchanged. Above-threshold amount is immutable once waiting because editing remains Returned-only. Decimal comparisons exactly 49,999.99 / 50,000.00 / 50,000.01, no binary-float boundary rounding. On a returned/resubmitted first-stage record clear first/second-approval markers until first approve succeeds. Atomic terminal update and append-only final history retain both identities and times. Migration preserves old requests and constraints.
 
-UI: distinguish Awaiting second approval from Approved, show first and final reviewer identities, threshold semantics, waiting queue/tab and eligible second actions. First reviewer sees read-only waiting status; Requester cannot decide and cannot edit waiting records. Existing Pending Queue and Mine retain their defined scopes. Approval cannot be reported as final before second success.
+UI: distinguish Awaiting second approval from Approved, show first and final reviewer identities, threshold semantics, a discoverable Awaiting second approval state filter in All, and eligible second actions. First reviewer sees read-only waiting status; Requester cannot decide and cannot edit waiting records. Existing Pending Queue and Mine retain their defined scopes. Approval cannot be reported as final before second success.
 
 | AC | Observable contract | STS / proposed test |
 |---|---|---|
-| AC-09-01 | 49,999.99 single-stage; 50,000.00 and 50,000.01 require second, cannot appear final early | TEST-09-01 unit/API/DB with exact decimal fixtures and persisted first/time/history; target test/second-approval.test.cjs |
-| AC-09-02 | Only different non-owner Reviewer completes second approve/reject; negative roles/input unchanged | TEST-09-02 API/DB: first/self/owner/anonymous denial, blank rejection, public fields only; backend identity from session |
-| AC-09-03 | Competing second decisions yield one success and one conflict, one final history and immutable terminal data | TEST-09-03 concurrent API/DB: synthetic three-reviewer fixture for two eligible competitors; reload compare actor/times/counts |
-| AC-09-04 | UI shows waiting then true terminal result; original below-threshold journey/return/edit, summaries and history remain correct | TEST-09-04 UI/regression: two reviewers, requester retrieval, F-06/07/10 cross-feature assertions; target test/browser/second-approval.spec.ts |
+| AC-09-01 | 49,999.99 single-stage; 50,000.00 and 50,000.01 require second, cannot appear final early | PASS local API/DB: `test/second-approval.test.cjs`, TEST-09-01 exact decimal fixtures, saved first/time/history |
+| AC-09-02 | Only different non-owner Reviewer completes second approve/reject; negative roles/input unchanged | PASS local API/DB: TEST-09-02 checks first/owner/anonymous denial, blank rejection, and final actor fields |
+| AC-09-03 | Competing second decisions yield one success and one conflict, one final history and immutable terminal data | PASS local API/DB: TEST-09-03 concurrent decisions; one success, one conflict and one final event |
+| AC-09-04 | UI shows waiting then true terminal result; original below-threshold journey/return/edit, summaries and history remain correct | PASS local Playwright `test/browser/second-approval.spec.ts`; complete regression: `npm test` (38 passed) and `npm run test:e2e -- --reporter=line` (7 passed). Teammate review and deployment remain pending. |
 
 ## F-10 Decision summary
 
