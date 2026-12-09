@@ -35,9 +35,16 @@ if [[ "${REUSE_IMAGE:-false}" == false ]]; then
   gcloud run jobs execute approvals-migrate --wait --region="$GCP_REGION" --project="$GCP_PROJECT_ID" --quiet
 fi
 
-gcloud run services update approvals --image="$APP_IMAGE" --revision-suffix="r${GITHUB_RUN_ID:-$(date +%s)}-${GITHUB_RUN_ATTEMPT:-1}" --update-env-vars="RELEASE_COMMIT=${SOURCE_COMMIT}" --update-labels="commit-sha=${SOURCE_COMMIT},release-mode=${RELEASE_MODE}" --region="$GCP_REGION" --project="$GCP_PROJECT_ID" --quiet
+REVISION_SUFFIX="r${GITHUB_RUN_ID:-$(date +%s)}-${GITHUB_RUN_ATTEMPT:-1}"
+SERVICE_REVISION="approvals-${REVISION_SUFFIX}"
+gcloud run services update approvals --image="$APP_IMAGE" --revision-suffix="$REVISION_SUFFIX" --no-traffic --update-env-vars="RELEASE_COMMIT=${SOURCE_COMMIT}" --update-labels="commit-sha=${SOURCE_COMMIT},release-mode=${RELEASE_MODE}" --region="$GCP_REGION" --project="$GCP_PROJECT_ID" --quiet
+
+# Existing tagged or pinned traffic allocations can keep the new revision at 0%.
+# Route to the exact revision created above, not latestReadyRevisionName (which can
+# still refer to the previously serving revision when a deployment is pinned).
+gcloud run services update-traffic approvals --to-revisions="${SERVICE_REVISION}=100" --region="$GCP_REGION" --project="$GCP_PROJECT_ID" --quiet
+
 SERVICE_URL="$(gcloud run services describe approvals --region="$GCP_REGION" --project="$GCP_PROJECT_ID" --format='value(status.url)')"
-SERVICE_REVISION="$(gcloud run services describe approvals --region="$GCP_REGION" --project="$GCP_PROJECT_ID" --format='value(status.latestReadyRevisionName)')"
 [[ "$SERVICE_URL" == https://* && -n "$SERVICE_REVISION" ]] || { echo 'Release metadata is missing.' >&2; exit 1; }
 if [[ -n "${GITHUB_ENV:-}" ]]; then
   printf 'APP_IMAGE=%s\nSERVICE_URL=%s\nSERVICE_REVISION=%s\nRELEASE_COMMIT=%s\nRELEASE_MODE=%s\n' "$APP_IMAGE" "$SERVICE_URL" "$SERVICE_REVISION" "$SOURCE_COMMIT" "$RELEASE_MODE" >> "$GITHUB_ENV"

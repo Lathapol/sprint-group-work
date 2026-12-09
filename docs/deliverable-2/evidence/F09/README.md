@@ -29,4 +29,21 @@ The API/database checks cover the three threshold amounts, unauthorized and inva
 
 ## Remaining release evidence
 
-PR #116 requires teammate review before merge. After approval, run the repository's reviewed migration/deployment workflow, verify the deployed revision and source SHA, then perform independent live smoke tests and append the actual results here. Do not describe this local evidence as a deployed release.
+## Live release verification — 9 December 2026
+
+PR #116 was approved and merged by Kittakorn-P. The main deployment workflow built and migrated source `18e6e4c9f0aa812aecc859fff7585e5457cef218`; migration execution `approvals-migrate-84bzm` succeeded. Cloud Run created Ready revision `approvals-r48297898695-1` with image digest `sha256:53e7e148dfec65bcb4742efa09aaa1139c728a4a5cb13472b0a01dc801f201b3`.
+
+The existing Cloud Run service had an explicit 100% route to the previous revision. Therefore the first workflow run failed its read-only source-SHA smoke check even though migration and revision creation succeeded. I verified the candidate on a zero-traffic tagged URL, then moved traffic to the exact Ready revision. The canonical URL passed the repository smoke test for `/api/health`, `/api/version` matching the source SHA, and the served UI.
+
+Authenticated synthetic live UAT then passed on the deployed revision:
+
+| Check | Observed result |
+|---|---|
+| Request | #25, THB 50,000.00, synthetic F-09 live verification |
+| First Reviewer | reviewer1 claim/approve moved it to Awaiting second approval; no final timestamp |
+| First Reviewer redecision | HTTP 403, no second decision authority |
+| Second Reviewer | reviewer2 approved; final state Approved |
+| Requester retrieval/history | Requester can read the final record; events are Pending -> In Review -> Awaiting second approval -> Approved |
+| Summary | reviewer2 receives the final approval attribution (count 1) |
+
+PR #117 fixes the release script so it creates the new revision without traffic, then routes 100% to that exact revision. Its merge will trigger a fresh green deployment run and final release metadata; until then, preserve the manual live verification above and keep the issue open.
