@@ -15,7 +15,6 @@ printf '%s\\n' "$*" >> "$RELEASE_LOG"
 case "$*" in
   'artifacts docker images describe '*) printf 'sha256:%064d\\n' 0 ;;
   *'value(status.url)'*) echo https://example.test ;;
-  *'value(status.latestReadyRevisionName)'*) echo approvals-test-revision ;;
 esac
 `, { mode: 0o755 });
   fs.writeFileSync(path.join(dir, 'docker'), `#!/usr/bin/env bash
@@ -47,6 +46,9 @@ test('new releases migrate before deploying an exact image digest', () => {
   assert.match(result.commands, /run jobs execute approvals-migrate --wait/);
   assert.ok(result.commands.indexOf('run jobs execute') < result.commands.indexOf('run services update'));
   assert.match(result.commands, /--image=.*app@sha256:[0-9a-f]{64}/);
+  assert.match(result.commands, /run services update approvals .*--no-traffic/);
+  assert.match(result.commands, /run services update-traffic approvals --to-revisions=approvals-r[0-9]+-1=100/);
+  assert.ok(result.commands.indexOf('run services update approvals') < result.commands.indexOf('run services update-traffic approvals'));
   assert.match(result.commands, /--update-env-vars=RELEASE_COMMIT=a{40}/);
 });
 
@@ -56,6 +58,7 @@ test('enum-compatible rollback image is reused without migration and records its
   assert.equal(result.status, 0, `${result.stderr}\n${result.stdout}\n${result.commands}`);
   assert.doesNotMatch(result.commands, /run jobs|migration:/);
   assert.match(result.commands, /run services update/);
+  assert.match(result.commands, /run services update-traffic approvals --to-revisions=approvals-r[0-9]+-1=100/);
   assert.match(result.commands, new RegExp(`RELEASE_COMMIT=${source}`));
   assert.match(result.commands, /release-mode=rollback-compatible/);
 });
