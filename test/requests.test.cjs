@@ -39,7 +39,21 @@ test('request ownership, concurrent claim and final decision', async (t) => {
   const reviewers = [await actor('REVIEWER'), await actor('REVIEWER')];
   const submit = { title: 'Lab equipment', category: 'PURCHASE', amount: '99.50', justification: 'Sprint demo' };
   await api.post('/api/requests').send(submit).expect(401);
-  await api.post('/api/requests').set('Cookie', owner.cookie).send({ ...submit, amount: '0' }).expect(400);
+  const beforeInvalid = await db.request.count({ where: { requesterId: { in: userIds } } });
+  for (const [field, value] of [
+    ['title', '   '], ['justification', '  '], ['category', 'NOT_A_CATEGORY'],
+    ['amount', '0'], ['amount', '-1'], ['amount', '1.001'],
+    ['amount', '12345678901'], ['amount', '1e3'],
+  ]) {
+    const response = await api.post('/api/requests').set('Cookie', owner.cookie)
+      .send({ ...submit, [field]: value }).expect(400);
+    assert.equal(response.body.error.fields[field] !== undefined, true, field + ': ' + value);
+  }
+  assert.equal(await db.request.count({ where: { requesterId: { in: userIds } } }), beforeInvalid,
+    'invalid create attempts must not write requests');
+  const maximum = await api.post('/api/requests').set('Cookie', owner.cookie)
+    .send({ ...submit, amount: '9999999999.99' }).expect(201);
+  assert.equal(maximum.body.data.amount, '9999999999.99', 'maximum supported THB amount is inclusive');
   const created = await api.post('/api/requests').set('Cookie', owner.cookie).send(submit).expect(201);
   const id = created.body.data.id;
   const path = '/api/requests/' + id;
@@ -67,4 +81,34 @@ test('request ownership, concurrent claim and final decision', async (t) => {
   assert.equal(saved.body.data.reviewerId, winner.id);
   assert.equal(saved.body.data.decisionReason, 'Budget limit');
   assert.equal(await db.requestHistory.count({ where: { requestId: id } }), 3);
+
+  await t.test('AC-11-03: self-claim and self-decision are denied without writes', async () => {
+    const selfClaim = await db.request.create({ data: {
+      title: 'Self claim guard', category: 'PURCHASE', amount: '10.00', justification: 'Synthetic guard test',
+      requesterId: reviewers[0].id,
+    } });
+    await api.post('/api/requests/' + selfClaim.id + '/claim').set('Cookie', reviewers[0].cookie).send({}).expect(403);
+    assert.equal((await db.request.findUnique({ where: { id: selfClaim.id } })).state, 'PENDING');
+    // The table CHECK makes a same-ID reviewer decision row unrepresentable, so
+    // verify that invariant directly rather than bypassing the DB constraint.
+    await assert.rejects(db.request.create({ data: {
+      title: 'Self decision guard', category: 'PURCHASE', amount: '10.00', justification: 'Synthetic guard test',
+      requesterId: reviewers[0].id, reviewerId: reviewers[0].id, state: 'IN_REVIEW',
+    } }), /request_no_self_review/);
+    assert.equal(await db.requestHistory.count({ where: { requestId: selfClaim.id } }), 0);
+  });
+
+  await t.test('AC-11-03: competing approve and reject produce one final event', async () => {
+    const fresh = await api.post('/api/requests').set('Cookie', owner.cookie).send(submit).expect(201);
+    const racePath = '/api/requests/' + fresh.body.data.id;
+    await api.post(racePath + '/claim').set('Cookie', reviewers[0].cookie).send({}).expect(200);
+    const outcomes = await Promise.all([
+      api.post(racePath + '/approve').set('Cookie', reviewers[0].cookie).send({}),
+      api.post(racePath + '/reject').set('Cookie', reviewers[0].cookie).send({ reason: 'Concurrent test rejection' }),
+    ]);
+    assert.deepEqual(outcomes.map(result => result.status).sort(), [200, 409]);
+    const saved = await api.get(racePath).set('Cookie', owner.cookie).expect(200);
+    assert.ok(['APPROVED', 'REJECTED'].includes(saved.body.data.state));
+    assert.equal(await db.requestHistory.count({ where: { requestId: fresh.body.data.id, toState: { in: ['APPROVED', 'REJECTED'] } } }), 1);
+  });
 });

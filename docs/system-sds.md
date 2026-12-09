@@ -1,8 +1,8 @@
 # System-Level Software Design Specification
 
-**Product:** Workflow and Approval System (university department) | **Version:** 0.4 | **Date:** 26 November 2026 | **Issue:** #74; Lab 7 CR-L7-01 proposed update
+**Product:** Workflow and Approval System (university department) | **Version:** 0.5 | **Date:** 9 December 2026 | **Issue:** #74 baseline; #114 verification update
 
-Deployed baseline at main `0877808fb5a8084e040974cb56b16648b274bb04`, tag `f10-2026-11-25`, revision `approvals-r45637901908-1`. F-09 implementation is on PR #116 and is not yet part of that deployment. [SRS](srs.md), [inventory](features.md), [result matrix](traceability.md). Prior v0.1 remains in Git.
+Current deployed baseline at main `ea972260722f3f56a89f20fb4a34574c7559cd8e`, run `48302141993`, revision `approvals-r48302141993-1`. F-09 is included and passed automated live smoke. [SRS](srs.md), [inventory](features.md), [result matrix](traceability.md), [F-11 verification evidence](deliverable-2/evidence/F11/README.md). Prior v0.1 remains in Git.
 
 ## 1. Architecture and modules
 
@@ -164,6 +164,8 @@ Actual GCP project vertical-set-514506-g8, region asia-southeast1, service appro
 
 Run45637901908 passed 27 Node/API/regression reported tests (including parents/subtests), five Playwright tests and Docker build. Live 61 calls independently reconciled counts and compared #13/#16/#17 resources/full histories across deployment. This is controlled redeploy continuity, not a whole-DB audit or full-history OS-process restart. Earlier Lab 5 separately records restart request continuity. No application tests are newly claimed for this documentation-only refresh.
 
-F-09 implementation on PR #116: amount>=THB 50,000 first approval moves to AWAITING_SECOND_APPROVAL, recording firstApprovedAt without a final decidedAt. Only a distinct non-owner Reviewer can complete the second decision; reviewerId remains the first claimant and secondReviewerId records the final actor. Conditional transactional updates and append-only history protect races. Local API/DB boundary, authorization, rejection, concurrency and summary integration tests pass, as does the dedicated Playwright second-review workflow. Teammate review, merge, release and independent live verification remain outstanding. F-11 must measure local 1,000-fixture p95<500ms, complete all-form UI, hash/log audit, same-ID/decision-race checks, full-history restart and teammate clean setup.
+F-09 (PR #116, release `ea972260722f3f56a89f20fb4a34574c7559cd8e`): amount>=THB 50,000 first approval moves to AWAITING_SECOND_APPROVAL, recording firstApprovedAt without a final decidedAt. Only a distinct non-owner Reviewer can complete the second decision; reviewerId remains the first claimant and secondReviewerId records the final actor. Conditional transactional updates and append-only history protect races. Local API/DB boundary, authorization, rejection, concurrency and summary integration tests pass, as does the dedicated Playwright second-review workflow. PR #117 fixed deployment traffic activation; deployment run 48302141993 migrated, activated the exact revision and passed the live UI/database/release-commit smoke.
+
+F-11 verification on issue #114 records a local 1,000-request benchmark across ten requester/reviewer/scope/filter scenarios (each p95 below 500ms), browser invalid-field/input-retention/busy/409 recovery checks, self-review and decision-race checks, create-range cases, four synthetic bcrypt hashes with unique salts and controlled-log redaction, and an actual API process stop/start with all six history entries unchanged. The required teammate fresh-clone setup remains pending; it must be recorded by the teammate and is not inferred from CI. See the evidence index for exact commands/results and limitations.
 
 v0.1 (5Nov) planned design is retained in Git. v0.3 (25Nov,#74) reconciles actual modules, Node runner, schema/five states, filters/summary, UI/config and deployed delivery, correcting obsolete displayName/service classes/Vitest/every-state seed claims. Contract/TDD history is unchanged. Teammate review remains required; this is not instructor scope approval.

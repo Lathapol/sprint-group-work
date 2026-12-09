@@ -1,9 +1,9 @@
 # Software Requirements Specification
 
 **Product:** Workflow and Approval System (university department)
-**Version:** 0.4 (CR-L7-01 contract update; proposed change not implemented) | **Date:** 26 November 2026 | **Theme:** 5. Workflow and Approval System
+**Version:** 0.5 (verification status refresh) | **Date:** 9 December 2026 | **Theme:** 5. Workflow and Approval System
 
-Current implementation reference: main `0877808fb5a8084e040974cb56b16648b274bb04`, tag `f10-2026-11-25`, revision `approvals-r45637901908-1`. This specification includes the whole product, including unimplemented requirements. Implementation is not equivalent to complete verification or independent UAT acceptance; see the [complete result matrix](traceability.md) and [baseline audit](deliverable-2/baseline-audit.md).
+Current deployed implementation reference: main `ea972260722f3f56a89f20fb4a34574c7559cd8e`, deployment run `48302141993`, revision `approvals-r48302141993-1`. This specification includes the whole product and retains any unimplemented or unverified targets. Implementation is not equivalent to complete verification or independent UAT acceptance; see the [complete result matrix](traceability.md), [baseline audit](deliverable-2/baseline-audit.md) and [F-11 evidence](deliverable-2/evidence/F11/README.md).
 
 ## 1. Stakeholder problem and context
 
@@ -135,4 +135,7 @@ Each account has exactly one role. There is no administrator role in this produc
 
 ## 11. Verification and outstanding scope
 
-The assessed baseline remains 40 requirements (18 FR, 14 BR, 8 NFR). CR-L7-01 adds one proposed FR and one proposed BR, bringing the draft contract to 42 requirement entries; these additions are not implemented. The [matrix](traceability.md) records actual tests, evidence/version and gaps, rather than treating planned tests as executed. TEST-12 mappings remain design-only until reviewed implementation and release. F-09 implementation and local AC-09 tests are on PR #116; teammate review, release and independent live verification remain outstanding. NFR-05 is unmeasured; NFR-07 lacks a recorded teammate fresh-clone run; NFR-08 is only partially verified. NFR-03 has working bcrypt and public-field tests but no comprehensive stored-password/log audit. NFR-04 has real redeploy continuity evidence, with the separate full-history process-restart exercise still outstanding. These targets have not been weakened or waived.
+The assessed baseline remains 40 requirements (18 FR, 14 BR, 8 NFR); CR-L7-01 adds one FR and one BR. The [matrix](traceability.md) records actual tests, evidence/version and remaining gaps. F-09 is merged and deployed; run 48302141993 passed migration and live smoke. Issue #114's local verification records per-scenario 1,000-fixture list p95 below 500 ms, selected form/error/busy/conflict checks, create boundaries, self-review/race tests, a synthetic bcrypt/log audit and a full-history process restart. NFR-07's required teammate fresh-clone run remains outstanding; local/CI evidence does not substitute for it. Independent course acceptance and the final submitted PDF remain separate.
+
+| 0.4 | 26 Nov 2026 | Baseline F-10 deployment and proposed CR-L7-01 verification snapshot; its historical statements are superseded by the current addendum. |
+| 0.5 | 9 Dec 2026 | Update deployed F-09 provenance and issue #114 evidence. Retain the NFR-07 teammate clean-clone gap and independent acceptance caveat. |
