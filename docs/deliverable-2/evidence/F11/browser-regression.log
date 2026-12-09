@@ -1,0 +1,40 @@
+
+> workflow-approval-system@1.0.0 test:e2e
+> playwright test --reporter=line
+
+
+[WebServer] (node:17284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:31032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 8 tests using 6 workers
+
+(node:12012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:6404) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:27100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:21256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:7000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:17564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/8] test\browser\returns.spec.ts:5:1 › TEST-07-03 UI: returned edits resubmit to the same reviewer and retain history
+[2/8] test\browser\f11-forms.spec.ts:4:1 › AC-11-02: form errors retain input, disable during save, and recover from a stale edit
+[3/8] test\browser\history.spec.ts:5:1 › TEST-06-03: history renders safe reasons and retries a failed read
+[4/8] test\browser\filters.spec.ts:5:1 › TEST-08-04 UI: filters and clear retain authorized All Queue Mine scopes
+[5/8] test\browser\summary.spec.ts:6:1 › TEST-10-04 UI: real decision counts, reload, loading empty and retry
+[6/8] test\browser\second-approval.spec.ts:5:1 › TEST-09-04 UI: high-value approval waits for a different reviewer and records both actors
+[7/8] test\browser\withdrawal.spec.ts:5:1 › TEST-12-05 UI: owner confirms withdrawal and can still read retained history
+[8/8] test\browser\workflow.spec.ts:5:1 › requester submits and retrieves a reviewer rejection
+  8 passed (11.5s)

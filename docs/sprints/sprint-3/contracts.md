@@ -1,6 +1,6 @@
 # Shared engineering and test rules
 
-Contract version 0.2, 9 December 2026. F-09 implementation and local tests are available on PR #113 for teammate review; this does not claim teammate acceptance or deployed/live verification. F-10/F-11 remain separately tracked. Requirement references use the existing SRS; historical Sprint 1 contract remains intact.
+Contract version 0.3, 9 December 2026. F-09 PR #116 is reviewed/merged and its release automation fix PR #117 is merged; main `ea972260722f3f56a89f20fb4a34574c7559cd8e` deployed successfully and passed live smoke verification. Issue #114 is exercising F-11; local evidence is linked below. The teammate clean-clone check remains outstanding and is not replaced by CI. Requirement references use the existing SRS; historical Sprint 1 contract remains intact.
 
 JSON success envelope `{ data: ... }`; errors `{ error: { code, message, fields? } }`. Existing session/role middleware remains authoritative. Every protected endpoint: anonymous/expired 401, wrong role 403, another Requester's private record 404, unknown ID 404, invalid input 400, state/race conflict 409. Run role/ownership checks before private-data reads or mutations; no passwords/hashes/cookies in resources or logs. Unexpected 500 remains generic.
 
@@ -10,7 +10,7 @@ Each feature DoD: all its AC implemented; meaningful planned unit/API/DB/UI veri
 
 # Sprint 3 contracts
 
-All remaining baseline features F-09/F-10/F-11 are specified below. F-09 is implemented and locally verified on PR #113; F-10 is implemented and F-11 remains incomplete. A PR is not equivalent to teammate review, merge, deployment or independent acceptance.
+All remaining baseline features F-09/F-10/F-11 are specified below. F-09/F-10 are implemented, reviewed, merged, deployed and live-smoke verified. F-11 work/evidence is tracked in issue #114; a PR is not equivalent to teammate clean-clone verification or independent course acceptance.
 
 ## F-09 Second-stage approval
 
@@ -52,9 +52,9 @@ Performance STS: local built application and real isolated PostgreSQL with 1,000
 
 | AC | Observable contract | STS / proposed test |
 |---|---|---|
-| AC-11-01 | Local lists on 1,000 fixtures meet NFR-05 p95 <500ms under stated protocol | TEST-11-01 timed API measurement with raw samples/environment/source; target test/performance/list-performance.cjs and documented command; not run yet |
-| AC-11-02 | Invalid forms retain all input, per-field errors, failed requests show retry and no false saved-state result | TEST-11-02 UI with invalid inputs, controlled request failures and busy double-action checks across submit/edit/decide; target test/browser/usability.spec.ts |
-| AC-11-03 | Full domain/access/concurrency regression and fresh setup pass; failures/skips disclosed and traced to defects | TEST-11-03 existing/new unit/API/UI suite plus teammate clean-clone setup and non-production same-DB restart verification; exact commands/counts/source retained |
+| AC-11-01 | Local lists on 1,000 fixtures meet NFR-05 p95 <500ms under stated protocol | TEST-11-01 implemented in `test/performance/list-latency.cjs`; ten authorized role/scope/filter scenarios, 20 warm-ups + 100 samples each; all p95 values below 500ms. Raw evidence: `docs/deliverable-2/evidence/F11/list-latency.json`. |
+| AC-11-02 | Invalid forms retain all input, per-field errors, failed requests show retry and no false saved-state result | Implemented in `test/browser/f11-forms.spec.ts` and existing filter UI test; invalid fields, retained input, busy disable, synthetic409 refresh and successful retry pass. Full final regression result is retained with F-11 evidence. |
+| AC-11-03 | Full domain/access/concurrency regression and fresh setup pass; failures/skips disclosed and traced to defects | API checks in `test/requests.test.cjs` and `test/self-review-guard.test.cjs`; bcrypt/log audit in `test/security/password-audit.cjs`; actual API process restart in `test/persistence/process-restart.cjs`. Kittakorn's clean-clone run (`e9fb9c3`) passed setup/build/auth/41 API tests on macOS 13.7.8; Playwright Chromium/E2E failed on `mac13` (disclosed in `docs/deliverable-2/evidence/F11/clean-clone-kittakorn.md`). |
 
 Feature-level DoD extends shared DoD: retain actual performance samples when claiming the target, pending UAT and approved maintenance dependencies, and the 13 December controlled finish plan. A green unrelated test or passing documentation PR does not satisfy these AC.
 

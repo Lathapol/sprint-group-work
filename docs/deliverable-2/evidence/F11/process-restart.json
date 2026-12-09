@@ -1,0 +1,19 @@
+{
+  "check": "AC-11-03 / TEST-11-03 process-restart subcheck",
+  "result": "PASS",
+  "sourceCommit": "ea972260722f3f56a89f20fb4a34574c7559cd8e",
+  "runtime": {
+    "node": "v24.14.0",
+    "platform": "win32-x64"
+  },
+  "requestId": 2099,
+  "historyEntriesBeforeAndAfter": 6,
+  "processIds": [
+    10076,
+    10772
+  ],
+  "processWasStoppedAndStarted": true,
+  "snapshotSha256Before": "1a097a1dd71f43262c8f568e553c67d3c4ae74757f137a211ec3c8f20a49250f",
+  "snapshotSha256After": "1a097a1dd71f43262c8f568e553c67d3c4ae74757f137a211ec3c8f20a49250f",
+  "details": "Requester-authenticated request JSON and complete ordered history JSON were byte-equivalent across two separate API process starts with the same PostgreSQL database."
+}

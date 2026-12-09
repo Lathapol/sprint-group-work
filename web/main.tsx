@@ -335,8 +335,10 @@ function ReturnedEditor({ row, onSaved }: { row: Row; onSaved: (row: Row) => voi
     <p>Save any changes, then resubmit to the same reviewer.</p>
     <ErrorMessage error={error} />
     {conflict && <div role="status">
-      <p>Latest state: {labels[conflict.state]}. Your unsaved input is retained below.</p>
-      <button type="button" className="btn btn-outline-primary mb-3" onClick={() => onSaved(conflict)}>Refresh request</button>
+      <p>Latest state: {labels[conflict.state]}. Your unsaved input is retained below. Refreshing replaces it with the latest saved version.</p>
+      <button type="button" className="btn btn-outline-primary mb-3" onClick={() => {
+        setDraft(values(conflict)); setConflict(undefined); setSaved(false); onSaved(conflict);
+      }}>Refresh request</button>
     </div>}
     {saved && <p role="status">Changes saved. Resubmit when ready.</p>}
     <form onSubmit={event => { event.preventDefault(); void update(false); }}>

@@ -1,19 +1,19 @@
 # Requirements and Actual-Result Traceability
 
-**Version:** 0.4 | **Date:** 26 November 2026 | **Issue:** #74; Lab 7 CR-L7-01 proposed contract
+**Version:** 0.5 | **Date:** 9 December 2026 | **Issue:** #74 baseline; #114 verification refresh
 
 One complete matrix below covers all **40 baseline requirements: 18 FR, 14 BR, 8 NFR**. Requirement IDs and targets are retained, including unimplemented/unverified work. Actual test keys resolve to exact files and test names in section2. AC/TEST IDs refer to the preserved [Sprint 1](sprints/sprint-1/contracts.md), [Sprint 2](sprints/sprint-2/contracts.md) and [Sprint 3](sprints/sprint-3/contracts.md) contracts; ranges are inclusive. Section3 separately states implementation and executed verification for every AC. A green unrelated test is not coverage. The Lab 7 addition below is proposed only; TEST-12-01..06 have no implementation or execution result yet.
 
 ## 1. Complete requirement matrix
 
-R = main `0877808fb5a8084e040974cb56b16648b274bb04`, tag `f10-2026-11-25`, [run 45637901908](https://github.com/Lathapol/sprint-group-work/actions/runs/45637901908): **27 Node/API/regression reported tests (parents/subtests included), 5 browser tests, zero failures**, Docker build passed. These are retained results, not a new run for this documentation change. L2/L3 identify actual deployment checks below. PASS means the specified actual assertion passed; partial/unrun items are explicitly retained.
+R = historical F-10 main `0877808fb5a8084e040974cb56b16648b274bb04`, tag `f10-2026-11-25`, [run 45637901908](https://github.com/Lathapol/sprint-group-work/actions/runs/45637901908): **27 Node/API/regression reported tests (parents/subtests included), 5 browser tests, zero failures**, Docker build passed. F-09 now has separate deployed release `ea972260722f3f56a89f20fb4a34574c7559cd8e`, [run 48302141993](https://github.com/Lathapol/sprint-group-work/actions/runs/48302141993), revision `approvals-r48302141993-1`, migration and live smoke passed. W = issue #114 local checks on the F-09 release source plus the issue branch's tests/UI conflict-recovery change; evidence is under `deliverable-2/evidence/F11/`. The final integrated regression/build/Docker run is recorded under F-11 evidence; the required teammate clean clone remains pending. PASS remains scoped to the named assertion; partial/unrun items are retained.
 
 | Requirement | Feature/responsibility | Sprint | AC or NFR verification | Planned test | Actual file/test key or measurement | Executed result and version / remaining gap |
 |---|---|---|---|---|---|---|
 | FR-01 | F-01 | 1 | AC-01-01 | TEST-01-01 valid/invalid login | A | PASS R valid both roles, generic invalid, no session on failure; hash audit separate |
 | FR-02 | F-01 | 1 | AC-01-03 | TEST-01-03 logout/replay | A,W | PASS R cookie cleared, row deleted, replay401, UI sign-out/relogin |
 | FR-03 | F-01 | 1 | AC-01-02 | TEST-01-02 session identity | A | PASS R exact public user and expired session denial/deletion |
-| FR-04 | F-02 | 1 | AC-02-01..02 | TEST-02-01..02 submit/validate | D,W,T/TEST-07-02 | PASS R persisted Pending/unassigned and invalid amount; exhaustive create-field boundary set not separately executed |
+| FR-04 | F-02 | 1 | AC-02-01..02 | TEST-02-01..02 submit/validate | D,W,T/TEST-07-02 | PASS R persisted Pending/unassigned; W exhaustive create-field boundary/no-write checks |
 | FR-05 | F-02 | 1 | AC-02-01,03 | TEST-02-01,03 own list | F/TEST-08-03,W | PASS R own-only exact sets and saved UI retrieval |
 | FR-06 | F-02 | 1 | AC-02-01,03 | TEST-02-01,03 owner detail | D,W | PASS R wrong owner404; saved final state/assignment/reason retrieved |
 | FR-07 | F-03 | 1 | AC-03-01 | TEST-03-01 Reviewer All/Queue | F/TEST-08-03,FU,H/TEST-06-01 | PASS R All/Queue and both Reviewers' read visibility; L2 |
@@ -26,32 +26,32 @@ R = main `0877808fb5a8084e040974cb56b16648b274bb04`, tag `f10-2026-11-25`, [run 
 | FR-14 | F-07 | 2 | AC-07-01 | TEST-07-01 assigned return | T/TEST-07-01,TU | PASS R reason/state/assignment/history and denied invalid actors; L2 |
 | FR-15 | F-07 | 2 | AC-07-02..05 | TEST-07-02..05 edit/resubmit | T,TU | PASS R owner-only edit, same-reviewer resubmit, serialization and fresh retrieval; L2 |
 | FR-16 | F-08 | 2 | AC-08-01..04 | TEST-08-01..04 filters | F,FU | PASS R exact scope/filter sets, literal text/UTC bounds/retry; L2 |
-| FR-17 | F-09 | 3 | AC-09-01..04 | TEST-09-01..04 >=THB 50,000 second stage | `test/second-approval.test.cjs`, `test/browser/second-approval.spec.ts` | Implemented on PR #116; all four AC pass locally; not yet reviewed/merged/deployed |
+| FR-17 | F-09 | 3 | AC-09-01..04 | TEST-09-01..04 >=THB 50,000 second stage | `test/second-approval.test.cjs`, `test/browser/second-approval.spec.ts`, F-09 live evidence | PASS W; PR #116 reviewed/merged, PR #117 fixes release traffic, run 48302141993 and live smoke/UAT passed |
 | FR-18 | F-10 | 3 | AC-10-01..04 | TEST-10-01..04 summary | S,SU | PASS R real zero/count/final-actor/concurrency/access assertions; L3 independent live reconciliation; future F-09 fixture unrun |
 | FR-19 (proposed CR-L7-01) | F-12 | Lab 7 | AC-12-01..06 | TEST-12-01..06 withdrawal and regression | Planned only | NOT IMPLEMENTED / NOT RUN; docs-only contract pending teammate review |
-| BR-01 | F-02,F-07 | 1,2 | AC-02-02,AC-07-02 | TEST-02-02,07-02 validation/no write | D,W,T/TEST-07-02 | PASS tested R cases; partial exhaustive original create-field/decimal boundary coverage |
+| BR-01 | F-02,F-07 | 1,2 | AC-02-02,AC-07-02 | TEST-02-02,07-02 validation/no write | D,W,T/TEST-07-02 | PASS W exhaustive blank/category/decimal/range/scientific-notation checks; invalid requests cause no DB writes |
 | BR-02 | F-02 | 1 | AC-02-01 | TEST-02-01 Pending/unassigned | D,H/TEST-06-01 | PASS R initial state/reviewer/event; L3 saved initial record |
 | BR-03 | F-03,F-04,F-07,F-09 | 1,2,3 | AC-03-01,AC-04-01..03,AC-07-01..05,AC-09-01 | TEST-03-01,04-01..03,07-01..05,09-01 | D,T,TU,TEST-09 | F-09 six-state transition set passes local API/DB tests on PR #116; prior deployed release remains unchanged |
 | BR-04 | F-03,F-07 | 1,2 | AC-03-01..02,AC-07-03 | TEST-03-01..02,07-03 | D,T/TEST-07-03 | PASS R single assignment/concurrent claim/same-reviewer resubmit |
 | BR-05 | F-04,F-07,F-09 | 1,2,3 | AC-04-02,AC-07-01,04,AC-09-02 | TEST-04-02,07-01,04,09-02 | D,T,TEST-09 | Prior assignment checks pass; F-09 distinct second reviewer and denial checks pass locally on PR #116 |
-| BR-06 | F-03,F-04,F-09 | 1,3 | AC-03-03,AC-04-02,AC-09-02 | TEST-03-03,04-02,09-02 self-ID negatives | Guard in src/requests.ts and DB CHECK; D tests unrelated actor, not self | IMPLEMENTED current no-self guard; dedicated same-ID claim/decision NOT RUN; future F-09 absent |
+| BR-06 | F-03,F-04,F-09 | 1,3 | AC-03-03,AC-04-02,AC-09-02 | TEST-03-03,04-02,09-02 self-ID negatives | D plus W `test/self-review-guard.test.cjs`, `test/requests.test.cjs` | PASS W self-claim API denial, self-decision route guard/no history via test double, database CHECK prevents stored same-ID reviewer; F-09 different-reviewer denial also passes |
 | BR-07 | F-04,F-07 | 1,2 | AC-04-02,AC-07-01 | TEST-04-02,07-01 reason | D,W,T/TEST-07-01,TU | PASS R blank/trimmed reasons and Returned CHECK |
 | BR-08 | F-02,F-07 | 1,2 | AC-02-03,AC-07-02,05 | TEST-02-03,07-02,05 | T/TEST-07-02,05 | PASS R only owner Returned editable; other states unchanged |
-| BR-09 | F-04,F-07 | 1,2 | AC-04-03,AC-07-05 | TEST-04-03,07-05 final immutability | D,T/TEST-07-05 | PASS R terminal retry/state-edit denial; dedicated approve-vs-reject race remains unrun |
+| BR-09 | F-04,F-07 | 1,2 | AC-04-03,AC-07-05 | TEST-04-03,07-05 final immutability | D,T plus W `test/requests.test.cjs` | PASS W competing approve/reject yields one200/one409 and exactly one terminal event |
 | BR-10 | F-04,F-06,F-07 | 1,2 | AC-04-01,03,AC-06-02,AC-07-02..04 | TEST-04-01,03,06-02,07-02..04 | H/TEST-06-02,T | PASS R exposed history mutations404, failed operations unchanged, effective edit audited; application-level append-only |
 | BR-11 | F-01,F-03,F-06..08 | 1,2 | AC-01-04,AC-03-01,AC-06-02,AC-08-03 | TEST-01-04,03-01,06-02,08-03 | D,H,F | PASS R own-only/Reviewer read/forbidden mutations; L2 |
 | BR-12 | F-01,F-10 | 1,3 | AC-01-02,04,AC-10-03 | TEST-01-02,04,10-03 role authority | A,S/TEST-10-03 | PASS R single database role, forged role cannot elevate; no combined-role feature |
 | BR-13 | F-07 | 2 | AC-07-02..04 | TEST-07-02..04 owner Returned only | T,TU | PASS R ownership, allowed fields, no-op, row-lock race, same-reviewer resubmit |
-| BR-14 | F-09 | 3 | AC-09-01..04 | TEST-09-01..04 distinct second actor | `test/second-approval.test.cjs`, `test/browser/second-approval.spec.ts` | Implemented and locally verified on PR #116, including exact threshold and different second actor; release verification pending |
+| BR-14 | F-09 | 3 | AC-09-01..04 | TEST-09-01..04 distinct second actor | `test/second-approval.test.cjs`, `test/browser/second-approval.spec.ts`, release evidence | PASS W; exact threshold/different actor verified in CI and live UAT on deployed release |
 | BR-15 (proposed CR-L7-01) | F-12 | Lab 7 | AC-12-01..06 | TEST-12-01..06 owner withdrawal, races, scope, summary | Planned only | NOT IMPLEMENTED / NOT RUN; docs-only contract pending teammate review |
 | NFR-01 | F-01..04,F-06..10 | 1,2,3 | AC-01-02,AC-06-02,AC-07-01..02,AC-08-03,AC-10-03 | Anonymous/expired endpoint API checks | A,D,H,T,F,S | PASS R covered routes; L2/L3 direct API401. Future F-09 endpoints must join matrix |
 | NFR-02 | F-01..04,F-06..10 | 1,2,3 | AC-01-04,AC-06-02,AC-07-01..04,AC-08-03,AC-10-03 | Wrong role/owner/no private fields | D,H,T,F,S | PASS R tested roles/ownership/forged inputs; self-ID verification gap under BR-06; L2/L3 |
-| NFR-03 | F-01,F-05,F-11 | 1,3 | AC-01-01; complete hash/database/log audit | TEST-01-01 + final audit | A tests bcrypt login and exact public fields; seed hashes password | PARTIAL R: no comprehensive stored-seed-hash/salt/no-plaintext-log audit; not inferred from green login |
-| NFR-04 | F-05,F-06,F-07,F-10,F-11 | 1,2,3 | AC-05-01,AC-06-04,AC-07-05,AC-11-03 | TEST-05-01 actual restart/re-read full request/history | P,H/TEST-06-04,T/TEST-07-05,L2,L3 | PARTIAL: Lab 5 real restart request evidence; R fresh in-process app; actual deploy preserves full controlled histories. Full-history OS-process restart exercise not recorded |
-| NFR-05 | F-11 | 3 | AC-11-01 p95<500ms/1,000 requests | TEST-11-01 measured samples | Planned test/performance/list-performance.cjs absent | NOT RUN; no latency/p95 compliance claim |
-| NFR-06 | F-03,F-11 | 1,3 | AC-03-02 | TEST-03-02 two concurrent claims | D | PASS R exactly200/409 and one claim event; F-09 second-stage race separate |
-| NFR-07 | F-05,F-11 | 1,3 | AC-05-02,AC-11-03 teammate clean setup | TEST-05-02,11-03 fresh clone/README | CI migrates/builds/tests; no teammate dry-run record | NOT VERIFIED by required human method; CI is supporting evidence only |
-| NFR-08 | F-02,F-07,F-08,F-11 | 1,2,3 | AC-02-02,AC-07-02,AC-08-04,AC-11-02 | TEST-02-02,07-02,08-04,11-02 every-form UI | W,TU,FU; no separate component suite | PARTIAL R selected amount/date/input-retention/retry checks pass. Every invalid field/form, busy/409 permutations and component-level coverage not complete |
+| NFR-03 | F-01,F-05,F-11 | 1,3 | AC-01-01; complete hash/database/log audit | TEST-01-01 + F11 audit | A plus W `test/security/password-audit.cjs` | PASS scoped local synthetic seed: four bcrypt hashes, four unique salts, no plaintext password column, synthetic sensitive error text excluded from tested controlled log; no production-log claim |
+| NFR-04 | F-05,F-06,F-07,F-10,F-11 | 1,2,3 | AC-05-01,AC-06-04,AC-07-05,AC-11-03 | TEST-05-01 actual restart/re-read full request/history | P,H,T,L2,L3 plus W `test/persistence/process-restart.cjs` | PASS scoped synthetic six-event Approved record; full requester-visible request/history JSON matched across distinct API processes on the same local DB |
+| NFR-05 | F-11 | 3 | AC-11-01 p95<500ms/1,000 requests | TEST-11-01 measured samples | W `test/performance/list-latency.cjs` | PASS local: ten authorized role/scope/filter scenarios, each p95 <500ms; raw samples, p50/max, dataset and environment retained |
+| NFR-06 | F-03,F-11 | 1,3 | AC-03-02 | TEST-03-02 two concurrent claims | D plus W approve/reject race | PASS W exactly200/409 and one terminal event; F-09 second-stage race also passes in `test/second-approval.test.cjs` |
+| NFR-07 | F-05,F-11 | 1,3 | AC-05-02,AC-11-03 teammate clean setup | TEST-05-02,11-03 fresh clone/README | Kittakorn `deliverable-2/evidence/F11/clean-clone-kittakorn.md` at `e9fb9c32b2e5563a8b353650391dbbd4f31e0946` | PARTIAL: clean-clone setup/migrate/seed/build/auth and 41 API/DB tests PASS on macOS 13.7.8; `npx playwright install chromium` and 8 E2E tests FAIL (`Playwright does not support chromium on mac13` for `@playwright/test@1.65.0`) |
+| NFR-08 | F-02,F-07,F-08,F-11 | 1,2,3 | AC-02-02,AC-07-02,AC-08-04,AC-11-02 | TEST-02-02,07-02,08-04,11-02 every-form UI | W,TU,FU plus W `test/browser/f11-forms.spec.ts` | PASS for recorded workflows: invalid create/edit fields, retained input, failed login, filter/read retry, busy submit/decision and HTTP409 recovery. No separate component suite exists. |
 
 ## 2. Actual-test and evidence index
 
@@ -62,8 +62,13 @@ Each key is an actual file/test name at R, not a fabricated TEST-ID implementati
 | Key | Actual file and exact test name / subtests |
 |---|---|
 | A | `test/auth.test.cjs` -> `login, current user, session expiry and logout against PostgreSQL`. Also `public version reports the release commit without database access` and `health reports database readiness without exposing database errors` support delivery. |
-| D | `test/requests.test.cjs` -> `request ownership, concurrent claim and final decision`. Valid submission, zero amount, wrong owner/role, concurrent claim, unrelated decision, blank rejection, final retry, exact3 events. Does not execute synthetic self-ID or approve/reject race. |
-| W | `test/browser/workflow.spec.ts` -> `requester submits and retrieves a reviewer rejection`: invalid amount/input retention; submit/claim/blank reject/reject/relogin/retrieve. |
+| D | `test/requests.test.cjs` -> `request ownership, concurrent claim and final decision`. Valid submission, create boundaries, wrong owner/role, concurrent claim, unrelated decision, blank rejection, final retry, self-ID denial, approve/reject race and exact event counts. |
+| W | `test/browser/workflow.spec.ts` -> `requester submits and retrieves a reviewer rejection`: invalid amount/input retention; submit/claim/blank reject/reject/relogin/retrieve. `test/browser/f11-forms.spec.ts` -> `AC-11-02: form errors retain input, disable during save, and recover from a stale edit`. |
+| W/API | `test/requests.test.cjs` -> `request ownership, concurrent claim and final decision`, including AC-11-03 self-claim/no-write and competing approve/reject subtests; `test/self-review-guard.test.cjs` -> `AC-11-03: route rejects malformed self-review decision with no history write`. |
+| W/perf | `test/performance/list-latency.cjs` -> AC-11-01/TEST-11-01; raw latency evidence in `deliverable-2/evidence/F11/list-latency.json`. |
+| W/persist | `test/persistence/process-restart.cjs` -> AC-11-03 actual process restart/full-history equality; `process-restart.json`. |
+| W/security | `test/security/password-audit.cjs` -> AC-11-03 synthetic password/salt/plaintext-column/log audit; sanitized `password-log-audit.json`. |
+| W/regression | `deliverable-2/evidence/F11/api-regression.log`, `browser-regression.log`, and `docker-build.log`: final API/build, Playwright and Docker outcomes. |
 | H | `test/history.test.cjs` -> `F-06 persisted history chronology, safe actors and ownership`; `TEST-06-01: owner and both reviewers retrieve one ordered event per transition`; `TEST-06-02: protected history is private and read-only`; `TEST-06-04: a fresh app instance reads identical stored events without duplicates`. |
 | HU | `test/browser/history.spec.ts` -> `TEST-06-03: history renders safe reasons and retries a failed read`. |
 | T | `test/returns.test.cjs` -> `F-07 return edit and same-reviewer resubmission`; `TEST-07-01: assigned return persists reason and invalid returns change nothing`; `TEST-07-02: Returned edits are owner-only, validated and audited once`; `TEST-07-03: resubmit retains reviewer and reason history, and supports a final decision`; `TEST-07-04: duplicate resubmission and edit/resubmit races serialize`; `TEST-07-05: non-Returned states cannot be edited or resubmitted`. |
@@ -91,17 +96,17 @@ PASS below is scoped to the named assertions and evidence, with exceptions state
 | AC-01-03 | Yes | A/W PASS session deletion/replay and UI sign-out |
 | AC-01-04 | Yes | D/H/T/F/S PASS tested role/owner/forgery; no combined roles |
 | AC-02-01 | Yes | D/W PASS Pending/unassigned/persisted owner retrieval |
-| AC-02-02 | Yes | PARTIAL verification D/W/T: invalid amount/edit validation pass; exhaustive create boundary/every-field UI suite absent |
+| AC-02-02 | Yes | PASS W: exhaustive original create boundaries/no-write checks; invalid create and edit fields covered in browser/API tests |
 | AC-02-03 | Yes, Returned exception added in Sprint 2 | F/T PASS ownership and non-Returned edit denial |
 | AC-03-01 | Yes | D/F/FU/T PASS claim, All/Queue/Mine and saved assignment |
 | AC-03-02 | Yes | D PASS one200/one409/one event |
-| AC-03-03 | Yes | PARTIAL verification: D's competing claim supplies a409; dedicated missing-ID claim and synthetic self-ID assertions absent (history missing-ID reads do not cover claim) |
+| AC-03-03 | Yes | PASS W self-claim is denied without mutation; the DB CHECK prohibits same-ID reviewer assignment |
 | AC-04-01 | Yes | D/H/T/TU/S PASS persisted rejection/approval and exact events |
-| AC-04-02 | Yes | PARTIAL verification: blank/unrelated/preclaim denial PASS; dedicated self-ID assertion absent |
-| AC-04-03 | Yes | PARTIAL verification: D/H/T terminal retry/history mutation denial PASS; dedicated concurrent approve-versus-reject not executed |
+| AC-04-02 | Yes | PASS W route guard denies malformed self-decision without history mutation; persisted same-ID case is rejected by the DB CHECK |
+| AC-04-03 | Yes | PASS W competing approve/reject yields one success, one conflict, one terminal history event; retry and immutable-history checks retained |
 | AC-04-04 | Yes | W PASS original full rejection/retrieval journey |
-| AC-05-01 | Yes | PARTIAL method: Lab 5 real restart request continuity, L2/L3 full-history redeploy and R fresh-app reads PASS; full-history process-restart exercise absent |
-| AC-05-02 | Setup exists | NOT RUN by teammate fresh-clone method; CI supporting evidence only |
+| AC-05-01 | Yes | PASS W actual API process stop/start with saved request and complete six-event history JSON identical; see F-11 `process-restart.json` |
+| AC-05-02 | Setup exists | PARTIAL: Kittakorn clean clone (`e9fb9c3`) PASS for DB setup/seed/build/auth/41 API tests; Playwright E2E blocked on macOS 13.7.8 (`mac13`) |
 | AC-06-01 | Yes | H/TEST-06-01 PASS exact sequence/tie ordering/actors; L2/L3 |
 | AC-06-02 | Yes | H/TEST-06-02 PASS401/404/public fields/no mutation routes |
 | AC-06-03 | Yes | HU PASS safe text/chronology/empty/retry; selected role detail views |
@@ -115,18 +120,18 @@ PASS below is scoped to the named assertions and evidence, with exceptions state
 | AC-08-02 | Yes | F/TEST-08-02 PASS UTC/leap/0001..9999/invalid and duplicate query boundaries |
 | AC-08-03 | Yes | F/TEST-08-03 PASS authorized scope/forged selectors/anonymous denial |
 | AC-08-04 | Yes | F/TEST-08-04,FU and W/TU PASS Clear/retry/input retention/read immutability/existing actions |
-| AC-09-01 | Yes on PR #116 | PASS local API/DB exact decimal boundary tests: 49,999.99 single-stage; 50,000.00 and 50,000.01 await second approval; no premature final timestamp |
-| AC-09-02 | Yes on PR #116 | PASS local API/DB first reviewer, requester, anonymous and blank-reason denials; valid second reject records distinct final actor |
-| AC-09-03 | Yes on PR #116 | PASS local concurrent API decisions: one success/one conflict, one terminal history event, stable actor/state |
-| AC-09-04 | Yes on PR #116 | PASS local Playwright second-stage UI and DB history; API suite also checks summary attribution. Teammate review and deployed/live verification pending |
+| AC-09-01 | Yes; PR #116 merged | PASS API/DB exact decimal boundaries: 49,999.99 single-stage; 50,000.00 and 50,000.01 await second approval; no premature final timestamp. Deployed run 48302141993 smoke passed. |
+| AC-09-02 | Yes; PR #116 merged | PASS API/DB first reviewer, requester, anonymous and blank-reason denials; valid second reject records distinct final actor. Authenticated live UAT passed. |
+| AC-09-03 | Yes; PR #116 merged | PASS concurrent API decisions: one success/one conflict, one terminal history event, stable actor/state. |
+| AC-09-04 | Yes; PR #116 merged | PASS Playwright second-stage UI/history and summary attribution; main release and live smoke passed. Independent course acceptance remains separate. |
 | AC-10-01 | Yes | S/TEST-10-01 PASS actual empty DB/known nonzero totals, L3 independent reconciliation |
 | AC-10-02 | Yes for current workflow | S/TEST-10-02,04 PASS exact final actor/ties/no duplicates/legacy/concurrent snapshots; planned future F09 fixture NOT RUN |
 | AC-10-03 | Yes | S/TEST-10-03 PASS401/403/forged scopes/public shape; L3 direct backend evidence |
 | AC-10-04 | Yes | SU PASS real decision/API count delta/reload; empty/failure presentation controlled separately; L3 live UI |
-| AC-11-01 | No measured result | NOT RUN; raw1,000-fixture timing protocol/result absent |
-| AC-11-02 | Partial | W/TU/FU/SU selected failures/input retention PASS; comprehensive every-field/form/busy suite absent |
-| AC-11-03 | Partial | R regression27+5 PASS; teammate clean setup/full-history process restart and remaining domain gaps NOT RUN |
+| AC-11-01 | Yes, local benchmark | PASS: ten role/scope/filter scenarios on 1,000 synthetic rows, 20 warm-up + 100 measured requests per scenario; all p95 values <500ms. Raw data: F-11 `list-latency.json`. |
+| AC-11-02 | Yes for recorded UI workflows | PASS: create/edit invalid fields, retained values, list retry, invalid decision reason, pending-submit/decision controls, simulated409 refresh and successful edit retry. Browser output retained with F-11 evidence. |
+| AC-11-03 | Partial (clean-clone API/setup PASS; mac13 E2E blocked) | Local full regression/build (41 pass, 0 fail, 0 skip), Playwright (8 pass), Docker build, create boundaries, self-ID/decision race, hash/log audit and process restart are recorded under F-11 evidence. Kittakorn's clean-clone run at `e9fb9c3` passed setup/build/auth and all 41 API/DB tests on macOS 13.7.8, while `npx playwright install chromium` and 8 E2E tests failed because Playwright 1.65.0 does not support Chromium on `mac13` (see `clean-clone-kittakorn.md`). |
 
 ## 4. Coverage gaps and next verification
 
-No requirement has been removed merely because its implementation/test is absent. Remaining actions: F-09 teammate review, merge, deployed/live verification and independent acceptance; F-11 p95/raw samples; same-ID self-claim/self-decision and approve/reject race; exhaustive original create boundaries; hash/salt/stored-data/log audit; full-history real process restart; teammate fresh clone; every-form errors/input retention/busy409 verification. Proposed owners, dependencies and target dates are in the [finish plan](deliverable-2/finish-plan.md). No blanket "uncovered requirements: none" or whole-product acceptance claim is made.
+**9 Dec 2026 status update:** F-09 is merged/deployed and live-smoke verified. F-11 local latency, selected UI coverage, domain boundaries/races, synthetic password/log audit, full-history process restart, integrated API regression, Playwright and Docker build are recorded under `deliverable-2/evidence/F11/`. Kittakorn completed the clean-clone README setup/build/auth and 41-test API/DB run at `e9fb9c32b2e5563a8b353650391dbbd4f31e0946` on macOS 13.7.8 (`clean-clone-kittakorn.md`), while Playwright Chromium installation and the 8 E2E tests failed on `mac13` (`Playwright does not support chromium on mac13`). The npm image-build output also reported four high-severity dependency audit findings; no dependency remediation is claimed. Independent course acceptance and a final submitted PDF remain separate.
