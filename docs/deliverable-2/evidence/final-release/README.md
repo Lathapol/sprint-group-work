@@ -2,10 +2,16 @@
 
 The final assessment requires evidence tied to one immutable main release and its deployed Cloud Run revision. This directory records the final-version UAT and video separately from historical Sprint/Lab evidence.
 
+## Deployed candidate checkpoint (9 December 2026)
+
+PR #119 merged as main commit `364f0ca8418d770663202b3235384e072ff0019f`. Deployment workflow [48334779324](https://github.com/Lathapol/sprint-group-work/actions/runs/48334779324) completed CI, image build/push, migration, release, and read-only live smoke checks successfully. It deployed revision `approvals-r48334779324-1` to `https://approvals-ia5ybuqdoq-as.a.run.app` at 100% traffic. Image digest: `sha256:5fd99b05346a81a054b7dc33c3e06f8ef1e78a13f19c4902f361737596e88493`. Direct read-only checks on 9 December returned `/api/health` status `ok` and `/api/version` commit `364f0ca8418d770663202b3235384e072ff0019f`.
+
+This is the deployed candidate, not completed independent acceptance. The final tag remains pending UAT and team review. No independent UAT, cross-redeploy persistence comparison, video, or student sign-off is claimed yet. `release.json` preserves the verified deployment facts without calling it the accepted final release.
+
 - `README.md`: release gate, required evidence, and known issues.
-- `independent-uat-plan.md`: tester identity, release binding and cases; replace/add results only after testing the final deployed SHA.
+- `independent-uat-plan.md`: target commit/revision are prefilled; tester identity and results remain blank until an independent person performs the cases.
 - `demo-run-sheet.md`: proposed under-four-minute two-student recording outline; fill video URL/timestamps after publication.
-- `release.json`: to be created after the exact final main SHA is deployed and verified.
+- `release.json`: records the deployed candidate; change its state and add the final immutable tag only after acceptance is complete.
 - `independent-uat-report.md`: to be created from actual tester results; do not copy planned expectations into actual results.
 - `video-record.md`: to be created after the video is published and its access is checked.
 - `qa-and-dod.md`: to be completed against the final CI, deployment and acceptance results.

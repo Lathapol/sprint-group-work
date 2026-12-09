@@ -1,18 +1,18 @@
 # Final-version independent UAT plan
 
-**Status:** planned; fill results only after the final commit is deployed. This file is a test plan, not acceptance evidence. The tester must be independent of the code change being tested and must identify themself.
+**Status:** planned; target candidate is deployed, but no independent UAT has been performed. This file is a test plan, not acceptance evidence. The tester must be independent of the code change being tested and must identify themself.
 
 ## Release identity (complete before testing)
 
 - Tester name and role:
 - Date/time/timezone:
-- Main commit and tag:
-- Cloud Run revision and traffic allocation:
-- App URL:
+- Main commit: `364f0ca8418d770663202b3235384e072ff0019f` (tag pending acceptance)
+- Cloud Run revision and traffic allocation: `approvals-r48334779324-1` (100%)
+- App URL: https://approvals-ia5ybuqdoq-as.a.run.app
 - Browser/device:
 - Evidence folder:
 
-First verify the app's `/api/version` matches the final assessed commit and `/api/health` reports ready. Stop and record a blocker on mismatch; do not test a stale revision as final.
+The deployment workflow and a separate read-only request verified that `/api/version` returns `364f0ca8418d770663202b3235384e072ff0019f` and `/api/health` returns status `ok`. The independent tester must verify these again before running any case. Stop and record a blocker on mismatch; do not test a stale revision as final.
 
 ## Cases
 

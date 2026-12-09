@@ -66,10 +66,10 @@ def build(output: Path, require_complete=False):
              common.p('**Workflow and Approval System - Theme 5**'), common.Spacer(1, 12)]
     story += common.table(['Student', 'Student ID'], [['Lathapol Srikhiao', '67070503475'], ['Kittakorn Poungpien', '67070503401']])
     story += [common.p('**Section:** 31 | **Team:** EN-003_P5 | **Repository:** https://github.com/Lathapol/sprint-group-work'),
-              common.p('**Final release:** ' + str(release.get('tag', 'PENDING RELEASE')) + ' / ' + str(release.get('commit', 'PENDING'))),
+              common.p('**' + ('Final release' if release.get('status') == 'VERIFIED' else 'Deployed candidate') + ':** ' + str(release.get('tag') or 'tag pending final acceptance') + ' / ' + str(release.get('commit', 'PENDING'))),
               common.p('**Deployed revision:** ' + str(release.get('revision', 'PENDING DEPLOYMENT'))),
               common.p('**Application:** ' + str(release.get('url', 'PENDING DEPLOYMENT'))),
-              common.p('**Report state:** ' + ('FINAL CONTENT REVIEW REQUIRED - not submitted' if ready else 'PREPARATION DRAFT - final release, independent UAT, video and student sign-offs are incomplete'), 'Caption'),
+              common.p('**Report state:** ' + ('FINAL CONTENT REVIEW REQUIRED - not submitted' if ready else ('PREPARATION DRAFT - independent UAT, video and student sign-offs are incomplete' if release.get('status') == 'DEPLOYED_CANDIDATE' else 'PREPARATION DRAFT - final release, independent UAT, video and student sign-offs are incomplete')), 'Caption'),
               common.PageBreak(), common.heading('Contents and rubric navigation', 'contents', 0)]
     toc = common.TableOfContents(); toc.levelStyles = [common.styles['TOCMain'], common.styles['TOCSub']]
     story += [toc, common.p('Rubric: Part A 35, Part B 15, Part C 20, Part D 20, Part E 10 (100 total). Page references below are internal to this PDF.', 'SmallText')]

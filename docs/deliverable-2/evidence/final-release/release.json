@@ -1,0 +1,16 @@
+{
+  "status": "DEPLOYED_CANDIDATE",
+  "commit": "364f0ca8418d770663202b3235384e072ff0019f",
+  "tag": null,
+  "url": "https://approvals-ia5ybuqdoq-as.a.run.app",
+  "revision": "approvals-r48334779324-1",
+  "trafficPercent": 100,
+  "ci": "PASS",
+  "migration": "PASS",
+  "imageDigest": "sha256:5fd99b05346a81a054b7dc33c3e06f8ef1e78a13f19c4902f361737596e88493",
+  "health": "PASS",
+  "version": "PASS",
+  "deploymentRun": "https://github.com/Lathapol/sprint-group-work/actions/runs/48334779324",
+  "deployedAt": "2026-12-09T22:27:52+07:00",
+  "smokeTest": "PASS"
+}

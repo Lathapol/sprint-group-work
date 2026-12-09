@@ -1,45 +1,60 @@
 {
   "state": "preparation-draft",
   "reportStatus": "preparation draft - not submitted",
-  "release": null,
+  "release": {
+    "status": "DEPLOYED_CANDIDATE",
+    "commit": "364f0ca8418d770663202b3235384e072ff0019f",
+    "tag": null,
+    "url": "https://approvals-ia5ybuqdoq-as.a.run.app",
+    "revision": "approvals-r48334779324-1",
+    "trafficPercent": 100,
+    "ci": "PASS",
+    "migration": "PASS",
+    "imageDigest": "sha256:5fd99b05346a81a054b7dc33c3e06f8ef1e78a13f19c4902f361737596e88493",
+    "health": "PASS",
+    "version": "PASS",
+    "deploymentRun": "https://github.com/Lathapol/sprint-group-work/actions/runs/48334779324",
+    "deployedAt": "2026-12-09T22:27:52+07:00",
+    "smokeTest": "PASS"
+  },
   "pdf": "final_delivery_sec31_EN-003_P5_REVIEW.pdf",
-  "pdfSha256": "40fed4c8e82d86b5241d8b46bbaa7341946e40ff096734b30d6fdad249543104",
+  "pdfSha256": "6fad0cff5fff3b680eb965f06d84418afb4ee9428e6b52d969bd7bc67c1431f0",
   "sectionPages": {
     "contents": 2,
     "part-a": 4,
     "a-features": 4,
     "a-release": 6,
     "a-uat": 7,
-    "a-f11": 8,
+    "a-f11": 9,
     "part-b": 11,
     "b-continuity": 11,
-    "b-plan": 13,
-    "b-team": 15,
-    "b-tdd": 16,
-    "b-ai": 18,
-    "part-c": 21,
-    "c-srs": 21,
-    "c-features": 27,
-    "c-sds": 30,
-    "c-s1": 36,
-    "c-s2": 41,
-    "c-s3": 45,
-    "c-matrix": 48,
-    "part-d": 63,
-    "d-qa": 63,
-    "d-uat": 65,
-    "d-setup": 66,
-    "part-e": 69,
-    "e-video": 69
+    "b-plan": 14,
+    "b-team": 17,
+    "b-tdd": 18,
+    "b-ai": 19,
+    "part-c": 22,
+    "c-srs": 22,
+    "c-features": 28,
+    "c-sds": 31,
+    "c-s1": 37,
+    "c-s2": 42,
+    "c-s3": 46,
+    "c-matrix": 49,
+    "part-d": 64,
+    "d-qa": 64,
+    "d-uat": 66,
+    "d-setup": 68,
+    "part-e": 70,
+    "e-video": 70
   },
   "sourceFiles": [
     {
       "path": "docs/ai_use.md",
-      "sha256": "c7cc284e4b34961446b0e6c1f57ba711d43af70609aba669748452ea9405dd6e"
+      "sha256": "418238ffa8cfc8479f9b2bc5a5995fc4ea58613d13b7d50e476c7ec8a836da62"
     },
     {
       "path": "docs/deliverable-2/continuity-register.md",
-      "sha256": "be8f9c73cfb324995cafdbe5ede75e65f3d9e990b386e1b24b88f652f8a2ec49"
+      "sha256": "7406170223d42b71f2748bb4bd6cdea8f0aa94c22d4052735c17941fb8cd166a"
     },
     {
       "path": "docs/deliverable-2/evidence/F07/README.md",
@@ -55,27 +70,27 @@
     },
     {
       "path": "docs/deliverable-2/evidence/final-release/independent-uat-plan.md",
-      "sha256": "68394bdd8900634bee91861ce6026671514d3cb85343864f6c3baa3f4b7c3506"
+      "sha256": "c92fc6817f72e6d772d56e3fb5f2fa58140384c6e7c6e407c7e4566f124390c4"
     },
     {
       "path": "docs/deliverable-2/evidence/final-release/qa-and-dod.md",
-      "sha256": "0fbb1d160e52ca64db1c3d7442fc3de162ccf7510dc069cd47179b693a13596f"
+      "sha256": "53d869f7ced8610badd20d540fbc911f8d09ae5b6316d85b5a8e99a6f4ad66b4"
     },
     {
       "path": "docs/deliverable-2/evidence/final-release/README.md",
-      "sha256": "53ee8cd2a229572903e13fcf8e5c369e8f2d800b811728779ee40191383b4816"
+      "sha256": "cc28ec8b92acf5cffa1d8499a587d1058a576d69a7b9e13ad77d595078a1007c"
     },
     {
       "path": "docs/deliverable-2/evidence/final-release/team-contributions.md",
-      "sha256": "a9f072e88384200f449f7ce251c22689d4f763ee74a3ab5587b3d406f06717b4"
+      "sha256": "cb5955fedb0f077894b3e648749c24be28a0a3c6149b155ac012fbc2c4d662d4"
     },
     {
       "path": "docs/deliverable-2/finish-plan.md",
-      "sha256": "04613886914b042788d248b13bb076463052e82e58b51bb3bd40561451de4dc1"
+      "sha256": "98918cc8421107cfb1f8464f321106dc7cb9e0da22c1f7ae4b7b5adc3728fa59"
     },
     {
       "path": "docs/features.md",
-      "sha256": "3e99ef037bb95da25418f29bece957af617b33cd00a1f533e60e5da9421fb689"
+      "sha256": "f75afbc46b7e75d286d788a057ae59948622b25760d15e68fbe87cc1f59f6a00"
     },
     {
       "path": "docs/sprints/sprint-1/contracts.md",
@@ -87,24 +102,24 @@
     },
     {
       "path": "docs/sprints/sprint-3/contracts.md",
-      "sha256": "783fd685de098849bb4e5d818147a4bcc3db5eeb7567fc13addf514437b98a2f"
+      "sha256": "0f421f0eb3c1ff667662fb611610eba12794210835a41957157c125cb0d06c01"
     },
     {
       "path": "docs/srs.md",
-      "sha256": "81ed45880ae6fc1da76a7e7c428b832487fad8f365cd8f48a41653fa96e0cee4"
+      "sha256": "4e34b935c2e40aef295f360680a9a6faf028698ab8587b14552d73111646b413"
     },
     {
       "path": "docs/system-sds.md",
-      "sha256": "90b3977b0c01e4c9aea21dabff652de0ccd9f4228113003be5445993e1cf8b54"
+      "sha256": "b089d523452c6b6bbe9864e274bb1e705ccdf0ea1334b1df8ae9d086683c2d49"
     },
     {
       "path": "docs/traceability.md",
-      "sha256": "5cc858235e3ac14ab8cb75502cc963a7136f45845898315cea0e2146e49c9b9a"
+      "sha256": "bff0b430ac3cecd352260ea1f04cbd094b43ceb07813229c48c987380a0289ee"
     },
     {
       "path": "README.md",
       "sha256": "860c7fd6a00c321eb59564283fec3f135719a21d82d149dbb3bd4be121567182"
     }
   ],
-  "generatorSha256": "c2539d39bea3c98faa52323928c4f855029bcce2093f2368934d55fb1d59ce0d"
+  "generatorSha256": "233761f387c84ef340029946f1372b584e3a34d3ca246d6933bedd4b860b79f7"
 }
