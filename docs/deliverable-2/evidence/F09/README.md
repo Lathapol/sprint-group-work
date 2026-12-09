@@ -29,4 +29,4 @@ The API/database checks cover the three threshold amounts, unauthorized and inva
 
 ## Remaining release evidence
 
-PR #113 requires teammate review before merge. After approval, run the repository's reviewed migration/deployment workflow, verify the deployed revision and source SHA, then perform independent live smoke tests and append the actual results here. Do not describe this local evidence as a deployed release.
+PR #116 requires teammate review before merge. After approval, run the repository's reviewed migration/deployment workflow, verify the deployed revision and source SHA, then perform independent live smoke tests and append the actual results here. Do not describe this local evidence as a deployed release.
