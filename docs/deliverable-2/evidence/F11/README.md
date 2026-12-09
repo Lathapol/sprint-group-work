@@ -32,6 +32,9 @@ The final run on the issue branch completed with `npm test`: build succeeded; **
 
 These checks used the reviewed F-09 main source commit listed above plus the issue branch changes. Logs and generated measurements are retained beside this file.
 
-## Remaining teammate verification
+## Teammate clean-clone verification (Kittakorn)
 
-The required teammate clean-clone run cannot be represented by this local run or by CI. Kittakorn must independently clone the reviewed commit, follow the README setup/build/test steps, and record their own name, commit, commands and results. Issue #114 stays open until that evidence is recorded.
+Kittakorn independently cloned `feat/f11-verification` at `e9fb9c32b2e5563a8b353650391dbbd4f31e0946` on macOS 13.7.8 (`x86_64`, Node `v24.14.0`, PostgreSQL 14) and executed the README setup and test steps. See [`clean-clone-kittakorn.md`](clean-clone-kittakorn.md) for exact commands and outputs.
+
+- **Passed:** fresh database setup (`approvals` and `approvals_test`), `.env` setup, `npm ci`, `npx prisma generate`, `npx prisma migrate deploy` (7 migrations), `npx prisma db seed`, `npm run build`, `npm start` + `/api/health` and `/api/auth/{login,me,logout}` HTTP 200 checks, and `npm test` (**41 passed, 0 failed, 0 skipped**).
+- **Failed / Blocked on macOS 13.7.8:** `npx playwright install chromium` exited 1 (`ERROR: Playwright does not support chromium on mac13` under `@playwright/test@1.65.0`), so `npm run test:e2e -- --reporter=line` failed **8/8** at browser launch (`chromium_headless_shell-1254` missing). Clean-clone Playwright execution remains unverified on `mac13` and requires a supported OS/container (macOS 14+, Linux/Docker, or Windows).
