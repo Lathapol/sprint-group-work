@@ -90,7 +90,7 @@ test('F-10 persisted global summary, final actors and snapshot reconciliation', 
     const histories = await db.requestHistory.findMany({ orderBy: { id: 'asc' } });
     const data = await summary();
     assert.equal(data.total, 8);
-    assert.deepEqual(counts(data.byState, 'state'), { PENDING: 1, IN_REVIEW: 1, RETURNED: 1, APPROVED: 2, REJECTED: 2, WITHDRAWN: 1 });
+    assert.deepEqual(counts(data.byState, 'state'), { PENDING: 1, IN_REVIEW: 1, RETURNED: 1, AWAITING_SECOND_APPROVAL: 0, APPROVED: 2, REJECTED: 2, WITHDRAWN: 1 });
     assert.deepEqual(counts(data.byCategory, 'category'), { FUNDING: 1, PURCHASE: 5, TRAVEL: 1, REIMBURSEMENT: 1 });
     assert.deepEqual(data.byReviewer, [
       { reviewer: { id: first.id, username: first.username }, approved: 0, rejected: 1, total: 1 },

@@ -5,9 +5,10 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 
 type User = { id: number; username: string; role: 'REQUESTER' | 'REVIEWER' };
 type Row = {
-  id: number; title: string; category: string; amount: string; justification: string;
-  state: 'PENDING' | 'IN_REVIEW' | 'RETURNED' | 'APPROVED' | 'REJECTED' | 'WITHDRAWN';
+  id: number; requesterId: number; title: string; category: string; amount: string; justification: string;
+  state: 'PENDING' | 'IN_REVIEW' | 'RETURNED' | 'AWAITING_SECOND_APPROVAL' | 'APPROVED' | 'REJECTED' | 'WITHDRAWN';
   reviewerId: number | null; reviewer: { username: string } | null; decisionReason: string | null;
+  secondReviewerId: number | null; secondReviewer: { username: string } | null; firstApprovedAt: string | null;
   updatedAt: string;
 };
 type HistoryRow = {
@@ -60,7 +61,7 @@ function ErrorMessage({ error }: { error: unknown }) {
 }
 
 const labels: Record<Row['state'], string> = {
-  PENDING: 'Pending', IN_REVIEW: 'In review', RETURNED: 'Returned', APPROVED: 'Approved', REJECTED: 'Rejected', WITHDRAWN: 'Withdrawn',
+  PENDING: 'Pending', IN_REVIEW: 'In review', RETURNED: 'Returned', AWAITING_SECOND_APPROVAL: 'Awaiting second approval', APPROVED: 'Approved', REJECTED: 'Rejected', WITHDRAWN: 'Withdrawn',
 };
 
 function Login({ onLogin }: { onLogin: (user: User) => void }) {
@@ -372,12 +373,12 @@ function RequestDetail({ user }: { user: User }) {
   const [busy, setBusy] = useState(false);
   const row = updated ?? result?.data;
 
-  async function act(action: 'claim' | 'approve' | 'reject' | 'return' | 'withdraw') {
+  async function act(action: 'claim' | 'approve' | 'reject' | 'return' | 'withdraw' | 'second-approve' | 'second-reject') {
     if (action === 'withdraw' && !window.confirm('Withdraw this request? This action cannot be undone.')) return;
     setError(undefined);
     setBusy(true);
     try {
-      const body = action === 'claim' || action === 'withdraw' ? {} : { reason };
+      const body = action === 'claim' || action === 'withdraw' || action === 'second-approve' ? {} : { reason };
       setUpdated(await api<Row>(path + '/' + action, body));
     } catch (failure) {
       setError(failure);
@@ -401,6 +402,8 @@ function RequestDetail({ user }: { user: User }) {
         <dt className="col-sm-3">Amount (THB)</dt><dd className="col-sm-9">{row.amount}</dd>
         <dt className="col-sm-3">Justification</dt><dd className="col-sm-9">{row.justification}</dd>
         <dt className="col-sm-3">Reviewer</dt><dd className="col-sm-9">{row.reviewer?.username ?? 'Unassigned'}</dd>
+        {row.firstApprovedAt && <><dt className="col-sm-3">First approval</dt><dd className="col-sm-9">{row.reviewer?.username} at {new Date(row.firstApprovedAt).toLocaleString()}</dd></>}
+        {row.secondReviewer && <><dt className="col-sm-3">Final reviewer</dt><dd className="col-sm-9">{row.secondReviewer.username}</dd></>}
         {row.decisionReason && <><dt className="col-sm-3">Decision reason</dt><dd className="col-sm-9">{row.decisionReason}</dd></>}
       </dl>
       {user.role === 'REVIEWER' && row.state === 'PENDING' &&
@@ -414,6 +417,15 @@ function RequestDetail({ user }: { user: User }) {
           <button className="btn btn-success" disabled={busy} onClick={() => void act('approve')}>Approve</button>
           <button className="btn btn-outline-danger" disabled={busy} onClick={() => void act('reject')}>Reject</button>
           <button className="btn btn-outline-warning" disabled={busy} onClick={() => void act('return')}>Return request</button>
+        </div>
+      </>}
+      {user.role === 'REVIEWER' && row.state === 'AWAITING_SECOND_APPROVAL' && row.reviewerId !== user.id && row.requesterId !== user.id && <>
+        <p>This request is at least THB 50,000. The first approval is recorded; a different Reviewer must make the final decision.</p>
+        <label className="form-label" htmlFor="second-reason">Decision reason (required for rejection)</label>
+        <textarea className="form-control mb-3" id="second-reason" value={reason} onChange={event => setReason(event.target.value)} />
+        <div className="d-flex gap-2">
+          <button className="btn btn-success" disabled={busy} onClick={() => void act('second-approve')}>Approve as second Reviewer</button>
+          <button className="btn btn-outline-danger" disabled={busy} onClick={() => void act('second-reject')}>Reject as second Reviewer</button>
         </div>
       </>}
     </section>}

@@ -26,14 +26,14 @@ R = main `0877808fb5a8084e040974cb56b16648b274bb04`, tag `f10-2026-11-25`, [run 
 | FR-14 | F-07 | 2 | AC-07-01 | TEST-07-01 assigned return | T/TEST-07-01,TU | PASS R reason/state/assignment/history and denied invalid actors; L2 |
 | FR-15 | F-07 | 2 | AC-07-02..05 | TEST-07-02..05 edit/resubmit | T,TU | PASS R owner-only edit, same-reviewer resubmit, serialization and fresh retrieval; L2 |
 | FR-16 | F-08 | 2 | AC-08-01..04 | TEST-08-01..04 filters | F,FU | PASS R exact scope/filter sets, literal text/UTC bounds/retry; L2 |
-| FR-17 | F-09 | 3 | AC-09-01..04 | TEST-09-01..04 >=THB 50,000 second stage | No implementation/test file | NOT IMPLEMENTED / NOT RUN; current R still one-stage at high amounts |
+| FR-17 | F-09 | 3 | AC-09-01..04 | TEST-09-01..04 >=THB 50,000 second stage | `test/second-approval.test.cjs`, `test/browser/second-approval.spec.ts` | Implemented on PR #113; all four AC pass locally; not yet reviewed/merged/deployed |
 | FR-18 | F-10 | 3 | AC-10-01..04 | TEST-10-01..04 summary | S,SU | PASS R real zero/count/final-actor/concurrency/access assertions; L3 independent live reconciliation; future F-09 fixture unrun |
 | FR-19 (proposed CR-L7-01) | F-12 | Lab 7 | AC-12-01..06 | TEST-12-01..06 withdrawal and regression | Planned only | NOT IMPLEMENTED / NOT RUN; docs-only contract pending teammate review |
 | BR-01 | F-02,F-07 | 1,2 | AC-02-02,AC-07-02 | TEST-02-02,07-02 validation/no write | D,W,T/TEST-07-02 | PASS tested R cases; partial exhaustive original create-field/decimal boundary coverage |
 | BR-02 | F-02 | 1 | AC-02-01 | TEST-02-01 Pending/unassigned | D,H/TEST-06-01 | PASS R initial state/reviewer/event; L3 saved initial record |
-| BR-03 | F-03,F-04,F-07,F-09 | 1,2,3 | AC-03-01,AC-04-01..03,AC-07-01..05,AC-09-01 | TEST-03-01,04-01..03,07-01..05,09-01 | D,T,TU | PASS R implemented five-state transitions/invalid states; planned F-09 transition absent |
+| BR-03 | F-03,F-04,F-07,F-09 | 1,2,3 | AC-03-01,AC-04-01..03,AC-07-01..05,AC-09-01 | TEST-03-01,04-01..03,07-01..05,09-01 | D,T,TU,TEST-09 | F-09 six-state transition set passes local API/DB tests on PR #113; prior deployed release remains unchanged |
 | BR-04 | F-03,F-07 | 1,2 | AC-03-01..02,AC-07-03 | TEST-03-01..02,07-03 | D,T/TEST-07-03 | PASS R single assignment/concurrent claim/same-reviewer resubmit |
-| BR-05 | F-04,F-07,F-09 | 1,2,3 | AC-04-02,AC-07-01,04,AC-09-02 | TEST-04-02,07-01,04,09-02 | D,T | PASS R unrelated actor403 and assigned operations; future second actor absent |
+| BR-05 | F-04,F-07,F-09 | 1,2,3 | AC-04-02,AC-07-01,04,AC-09-02 | TEST-04-02,07-01,04,09-02 | D,T,TEST-09 | Prior assignment checks pass; F-09 distinct second reviewer and denial checks pass locally on PR #113 |
 | BR-06 | F-03,F-04,F-09 | 1,3 | AC-03-03,AC-04-02,AC-09-02 | TEST-03-03,04-02,09-02 self-ID negatives | Guard in src/requests.ts and DB CHECK; D tests unrelated actor, not self | IMPLEMENTED current no-self guard; dedicated same-ID claim/decision NOT RUN; future F-09 absent |
 | BR-07 | F-04,F-07 | 1,2 | AC-04-02,AC-07-01 | TEST-04-02,07-01 reason | D,W,T/TEST-07-01,TU | PASS R blank/trimmed reasons and Returned CHECK |
 | BR-08 | F-02,F-07 | 1,2 | AC-02-03,AC-07-02,05 | TEST-02-03,07-02,05 | T/TEST-07-02,05 | PASS R only owner Returned editable; other states unchanged |
@@ -42,7 +42,7 @@ R = main `0877808fb5a8084e040974cb56b16648b274bb04`, tag `f10-2026-11-25`, [run 
 | BR-11 | F-01,F-03,F-06..08 | 1,2 | AC-01-04,AC-03-01,AC-06-02,AC-08-03 | TEST-01-04,03-01,06-02,08-03 | D,H,F | PASS R own-only/Reviewer read/forbidden mutations; L2 |
 | BR-12 | F-01,F-10 | 1,3 | AC-01-02,04,AC-10-03 | TEST-01-02,04,10-03 role authority | A,S/TEST-10-03 | PASS R single database role, forged role cannot elevate; no combined-role feature |
 | BR-13 | F-07 | 2 | AC-07-02..04 | TEST-07-02..04 owner Returned only | T,TU | PASS R ownership, allowed fields, no-op, row-lock race, same-reviewer resubmit |
-| BR-14 | F-09 | 3 | AC-09-01..04 | TEST-09-01..04 distinct second actor | No implementation/test file | NOT IMPLEMENTED / NOT RUN, equality at50,000 remains mandatory |
+| BR-14 | F-09 | 3 | AC-09-01..04 | TEST-09-01..04 distinct second actor | `test/second-approval.test.cjs`, `test/browser/second-approval.spec.ts` | Implemented and locally verified on PR #113, including exact threshold and different second actor; release verification pending |
 | BR-15 (proposed CR-L7-01) | F-12 | Lab 7 | AC-12-01..06 | TEST-12-01..06 owner withdrawal, races, scope, summary | Planned only | NOT IMPLEMENTED / NOT RUN; docs-only contract pending teammate review |
 | NFR-01 | F-01..04,F-06..10 | 1,2,3 | AC-01-02,AC-06-02,AC-07-01..02,AC-08-03,AC-10-03 | Anonymous/expired endpoint API checks | A,D,H,T,F,S | PASS R covered routes; L2/L3 direct API401. Future F-09 endpoints must join matrix |
 | NFR-02 | F-01..04,F-06..10 | 1,2,3 | AC-01-04,AC-06-02,AC-07-01..04,AC-08-03,AC-10-03 | Wrong role/owner/no private fields | D,H,T,F,S | PASS R tested roles/ownership/forged inputs; self-ID verification gap under BR-06; L2/L3 |
@@ -115,10 +115,10 @@ PASS below is scoped to the named assertions and evidence, with exceptions state
 | AC-08-02 | Yes | F/TEST-08-02 PASS UTC/leap/0001..9999/invalid and duplicate query boundaries |
 | AC-08-03 | Yes | F/TEST-08-03 PASS authorized scope/forged selectors/anonymous denial |
 | AC-08-04 | Yes | F/TEST-08-04,FU and W/TU PASS Clear/retry/input retention/read immutability/existing actions |
-| AC-09-01 | No | NOT RUN;49,999.99/50,000.00/50,000.01 first-stage behavior remains to implement |
-| AC-09-02 | No | NOT RUN; distinct non-owner second actor/negative roles/input |
-| AC-09-03 | No | NOT RUN; competing second decisions/one final event |
-| AC-09-04 | No | NOT RUN; second-stage UI and cross-feature history/return/summary regression |
+| AC-09-01 | Yes on PR #113 | PASS local API/DB exact decimal boundary tests: 49,999.99 single-stage; 50,000.00 and 50,000.01 await second approval; no premature final timestamp |
+| AC-09-02 | Yes on PR #113 | PASS local API/DB first reviewer, requester, anonymous and blank-reason denials; valid second reject records distinct final actor |
+| AC-09-03 | Yes on PR #113 | PASS local concurrent API decisions: one success/one conflict, one terminal history event, stable actor/state |
+| AC-09-04 | Yes on PR #113 | PASS local Playwright second-stage UI and DB history; API suite also checks summary attribution. Teammate review and deployed/live verification pending |
 | AC-10-01 | Yes | S/TEST-10-01 PASS actual empty DB/known nonzero totals, L3 independent reconciliation |
 | AC-10-02 | Yes for current workflow | S/TEST-10-02,04 PASS exact final actor/ties/no duplicates/legacy/concurrent snapshots; planned future F09 fixture NOT RUN |
 | AC-10-03 | Yes | S/TEST-10-03 PASS401/403/forged scopes/public shape; L3 direct backend evidence |
@@ -129,4 +129,4 @@ PASS below is scoped to the named assertions and evidence, with exceptions state
 
 ## 4. Coverage gaps and next verification
 
-No requirement has been removed merely because its implementation/test is absent. Remaining actions: F-09 all four AC; F-11 p95/raw samples; same-ID self-claim/self-decision and approve/reject race; exhaustive original create boundaries; hash/salt/stored-data/log audit; full-history real process restart; teammate fresh clone; every-form errors/input retention/busy409 verification; future F09-summary integration and independent acceptance on the final candidate. Proposed owners, dependencies and target dates are in the [finish plan](deliverable-2/finish-plan.md). No blanket "uncovered requirements: none" or whole-product acceptance claim is made.
+No requirement has been removed merely because its implementation/test is absent. Remaining actions: F-09 teammate review, merge, deployed/live verification and independent acceptance; F-11 p95/raw samples; same-ID self-claim/self-decision and approve/reject race; exhaustive original create boundaries; hash/salt/stored-data/log audit; full-history real process restart; teammate fresh clone; every-form errors/input retention/busy409 verification. Proposed owners, dependencies and target dates are in the [finish plan](deliverable-2/finish-plan.md). No blanket "uncovered requirements: none" or whole-product acceptance claim is made.
