@@ -40,6 +40,17 @@ exit 1
   }
 }
 
+function assertTrafficUsesCreatedRevision(commands) {
+  const createdRevision = commands.match(
+    /run services update approvals [^\n]*--revision-suffix=(r[0-9]+-[0-9]+)[^\n]*--no-traffic/,
+  );
+  assert.ok(createdRevision, 'release must create a new revision without traffic');
+  assert.ok(
+    commands.includes(`run services update-traffic approvals --to-revisions=approvals-${createdRevision[1]}=100`),
+    '100% traffic must be routed to the revision created by this release attempt',
+  );
+}
+
 test('new releases migrate before deploying an exact image digest', () => {
   const result = release(false);
   assert.equal(result.status, 0, result.stderr);
@@ -47,7 +58,7 @@ test('new releases migrate before deploying an exact image digest', () => {
   assert.ok(result.commands.indexOf('run jobs execute') < result.commands.indexOf('run services update'));
   assert.match(result.commands, /--image=.*app@sha256:[0-9a-f]{64}/);
   assert.match(result.commands, /run services update approvals .*--no-traffic/);
-  assert.match(result.commands, /run services update-traffic approvals --to-revisions=approvals-r[0-9]+-1=100/);
+  assertTrafficUsesCreatedRevision(result.commands);
   assert.ok(result.commands.indexOf('run services update approvals') < result.commands.indexOf('run services update-traffic approvals'));
   assert.match(result.commands, /--update-env-vars=RELEASE_COMMIT=a{40}/);
 });
@@ -58,7 +69,7 @@ test('enum-compatible rollback image is reused without migration and records its
   assert.equal(result.status, 0, `${result.stderr}\n${result.stdout}\n${result.commands}`);
   assert.doesNotMatch(result.commands, /run jobs|migration:/);
   assert.match(result.commands, /run services update/);
-  assert.match(result.commands, /run services update-traffic approvals --to-revisions=approvals-r[0-9]+-1=100/);
+  assertTrafficUsesCreatedRevision(result.commands);
   assert.match(result.commands, new RegExp(`RELEASE_COMMIT=${source}`));
   assert.match(result.commands, /release-mode=rollback-compatible/);
 });
