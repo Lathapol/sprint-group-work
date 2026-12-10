@@ -6,9 +6,10 @@ The final assessment requires evidence tied to one immutable main release and it
 
 PR #119 merged as main commit `364f0ca8418d770663202b3235384e072ff0019f`. Deployment workflow [48334779324](https://github.com/Lathapol/sprint-group-work/actions/runs/48334779324) completed CI, image build/push, migration, release, and read-only live smoke checks successfully. It deployed revision `approvals-r48334779324-1` to `https://approvals-ia5ybuqdoq-as.a.run.app` at 100% traffic. Image digest: `sha256:5fd99b05346a81a054b7dc33c3e06f8ef1e78a13f19c4902f361737596e88493`. Direct read-only checks on 9 December returned `/api/health` status `ok` and `/api/version` commit `364f0ca8418d770663202b3235384e072ff0019f`.
 
-This is the deployed candidate, not completed independent acceptance. The final tag remains pending UAT and team review. No independent UAT, cross-redeploy persistence comparison, video, or student sign-off is claimed yet. `release.json` preserves the verified deployment facts without calling it the accepted final release.
+This is the deployed candidate, not completed independent acceptance. Agent-executed live UAT on 10 December passed five of six cases on the exact candidate; the controlled cross-redeploy persistence case and independent human acceptance remain pending. The [agent-run execution record](agent-uat-execution.md) identifies the tester, exact release, cases and outcomes without presenting it as independent sign-off. The final tag remains pending human review. No video or student sign-off is claimed yet. `release.json` preserves the verified deployment facts without calling it the accepted final release.
 
 - `README.md`: release gate, required evidence, and known issues.
+- `agent-uat-execution.md`: actual user-authorized agent-run checks on the deployed candidate; five cases passed, one persistence comparison blocked. Not independent acceptance.
 - `independent-uat-plan.md`: target commit/revision are prefilled; tester identity and results remain blank until an independent person performs the cases.
 - `demo-run-sheet.md`: proposed under-four-minute two-student recording outline; fill video URL/timestamps after publication.
 - `release.json`: records the deployed candidate; change its state and add the final immutable tag only after acceptance is complete.

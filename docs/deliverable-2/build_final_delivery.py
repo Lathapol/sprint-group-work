@@ -77,8 +77,9 @@ def build(output: Path, require_complete=False):
     story += common.part('Part A - Final working product (35)', 'part-a')
     story += common.markdown('docs/features.md', 'A1. Feature completion and current status', 'a-features')
     story += common.markdown('docs/deliverable-2/evidence/final-release/README.md', 'A2. Final release identity and runtime evidence', 'a-release')
-    story += common.markdown('docs/deliverable-2/evidence/final-release/independent-uat-report.md' if uat_path.exists() else 'docs/deliverable-2/evidence/final-release/independent-uat-plan.md', 'A3. Final-version UAT', 'a-uat')
-    story += common.markdown('docs/deliverable-2/evidence/F11/README.md', 'A4. Performance, usability, security and persistence checks', 'a-f11')
+    story += common.markdown('docs/deliverable-2/evidence/final-release/agent-uat-execution.md', 'A3. Agent-executed live UAT results', 'a-agent-uat')
+    story += common.markdown('docs/deliverable-2/evidence/final-release/independent-uat-report.md' if uat_path.exists() else 'docs/deliverable-2/evidence/final-release/independent-uat-plan.md', 'A4. Independent UAT plan and acceptance status', 'a-uat')
+    story += common.markdown('docs/deliverable-2/evidence/F11/README.md', 'A5. Performance, usability, security and persistence checks', 'a-f11')
     screenshots = [
         ('final-release/screenshots/requester-created.png', 'A-DEMO-01: synthetic Requester result saved on the final release.'),
         ('final-release/screenshots/awaiting-second-review.png', 'A-DEMO-02: high-value request awaits a different second Reviewer.'),
@@ -108,10 +109,11 @@ def build(output: Path, require_complete=False):
 
     story += common.part('Part D - Final QA and Product Definition of Done (20)', 'part-d')
     story += common.markdown('docs/deliverable-2/evidence/final-release/qa-and-dod.md', 'D1. Final QA, DoD, defects and technical debt', 'd-qa')
-    story += common.markdown('docs/deliverable-2/evidence/final-release/independent-uat-report.md' if uat_path.exists() else 'docs/deliverable-2/evidence/final-release/independent-uat-plan.md', 'D2. Independent acceptance results', 'd-uat')
-    story += common.markdown('docs/README.md' if (ROOT/'docs/README.md').exists() else 'README.md', 'D3. Reproducible setup and operating guide', 'd-setup')
+    story += common.markdown('docs/deliverable-2/evidence/final-release/agent-uat-execution.md', 'D2. Agent-executed live UAT results and blockers', 'd-agent-uat')
+    story += common.markdown('docs/deliverable-2/evidence/final-release/independent-uat-report.md' if uat_path.exists() else 'docs/deliverable-2/evidence/final-release/independent-uat-plan.md', 'D3. Independent acceptance plan and status', 'd-uat')
+    story += common.markdown('docs/README.md' if (ROOT/'docs/README.md').exists() else 'README.md', 'D4. Reproducible setup and operating guide', 'd-setup')
     if release.get('ciLog'):
-        story += common.markdown(release['ciLog'], 'D4. Final CI and deployment excerpts', 'd-ci')
+        story += common.markdown(release['ciLog'], 'D5. Final CI and deployment excerpts', 'd-ci')
 
     story += common.part('Part E - Demonstration video (10)', 'part-e')
     story += common.markdown('docs/deliverable-2/evidence/final-release/video-record.md' if video_path.exists() else 'docs/deliverable-2/evidence/final-release/demo-run-sheet.md', 'E1. Video reference and timestamp index', 'e-video')
