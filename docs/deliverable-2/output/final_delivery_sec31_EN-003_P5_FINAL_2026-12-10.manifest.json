@@ -1,0 +1,142 @@
+{
+  "state": "ready-for-submission",
+  "reportStatus": "ready for submission - not yet submitted",
+  "release": {
+    "status": "VERIFIED",
+    "commit": "9cc3b6c740333a906bf0cff11657e0cb90c73624",
+    "tag": "final-delivery-2026-12-10",
+    "url": "https://approvals-ia5ybuqdoq-as.a.run.app",
+    "revision": "approvals-r48479885134-1",
+    "trafficPercent": 100,
+    "ci": "PASS",
+    "migration": "PASS",
+    "imageDigest": "sha256:24e28a3a4b0d28087aa2ac7a32036772a27e76c8a9c697bf307283679da94149",
+    "health": "PASS",
+    "version": "PASS",
+    "deploymentRun": "https://github.com/Lathapol/sprint-group-work/actions/runs/48479885134",
+    "deployedAt": "2026-12-10T05:34:28Z",
+    "smokeTest": "PASS",
+    "applicationSourceUnchangedFrom": "364f0ca8418d770663202b3235384e072ff0019f",
+    "uatVerification": "Kittakorn's six-case independent human self-attestation is recorded in PR #122; human-run screenshots/responses were not supplied."
+  },
+  "pdf": "final_delivery_sec31_EN-003_P5_FINAL_2026-12-10.pdf",
+  "pdfSha256": "88004d0ad63edcfee8c64e5abc3c3940b7b3dcdf4dbe34e38d7c020ee3471948",
+  "sectionPages": {
+    "contents": 2,
+    "part-a": 4,
+    "a-features": 4,
+    "a-release": 6,
+    "a-agent-uat": 8,
+    "a-uat": 11,
+    "a-f11": 12,
+    "part-b": 14,
+    "b-continuity": 14,
+    "b-plan": 17,
+    "b-team": 21,
+    "b-signoffs": 22,
+    "b-tdd": 22,
+    "b-ai": 24,
+    "part-c": 26,
+    "c-srs": 26,
+    "c-features": 32,
+    "c-sds": 35,
+    "c-s1": 41,
+    "c-s2": 46,
+    "c-s3": 50,
+    "c-matrix": 53,
+    "part-d": 69,
+    "d-qa": 69,
+    "d-agent-uat": 73,
+    "d-uat": 76,
+    "d-setup": 79,
+    "part-e": 82,
+    "e-video": 82
+  },
+  "sourceFiles": [
+    {
+      "path": "docs/ai_use.md",
+      "sha256": "418238ffa8cfc8479f9b2bc5a5995fc4ea58613d13b7d50e476c7ec8a836da62"
+    },
+    {
+      "path": "docs/deliverable-2/continuity-register.md",
+      "sha256": "f2aa54d1dd5356fe0f88858c4b3a77a42a53e98d348f9677081d735d7a562380"
+    },
+    {
+      "path": "docs/deliverable-2/evidence/F07/README.md",
+      "sha256": "a6998f3dde2af1d03891aa559d7d6e9fe479d4653b0b7c65a057fde95434f51b"
+    },
+    {
+      "path": "docs/deliverable-2/evidence/F11/README.md",
+      "sha256": "4bae8470675da94f17fdf7e4f75f4d99a64527c8bd95859b48b064b094e6f890"
+    },
+    {
+      "path": "docs/deliverable-2/evidence/final-release/agent-uat-execution.md",
+      "sha256": "059798714e52624dacf6ea5f6a7b73d632b4936585aa690a33b9be7fd1662256"
+    },
+    {
+      "path": "docs/deliverable-2/evidence/final-release/independent-uat-plan.md",
+      "sha256": "697aa86f11a94da17cb5b93a9001d83b8e4dafdbf862c27656fa9cc2c6b3162b"
+    },
+    {
+      "path": "docs/deliverable-2/evidence/final-release/independent-uat-report.md",
+      "sha256": "dc6d8d292220c1c745f89b24c40815784524a9b693f79c45fbf1fd245b69feb0"
+    },
+    {
+      "path": "docs/deliverable-2/evidence/final-release/qa-and-dod.md",
+      "sha256": "5a1f4530ada9fc1d206188a9580ec84768420a19bf5d57b934cadf5f821dd204"
+    },
+    {
+      "path": "docs/deliverable-2/evidence/final-release/README.md",
+      "sha256": "5d7b36eb3b20db1528511ac0a4328f18d2ab2eae415c028374374f24fd3a79b8"
+    },
+    {
+      "path": "docs/deliverable-2/evidence/final-release/student-signoffs.md",
+      "sha256": "ab54b9d94e32cd760033256018470e76d323a78c7772edd7025f1380f68ffe65"
+    },
+    {
+      "path": "docs/deliverable-2/evidence/final-release/team-contributions.md",
+      "sha256": "bd6416ee3444536cc1e2bb3f090e7dbb6b872216806a285f96a39ff9210cfbc5"
+    },
+    {
+      "path": "docs/deliverable-2/evidence/final-release/video-record.md",
+      "sha256": "dd6648d95323bac86754582f28af1d32d0584bed727e0742c45cae5cdeac4407"
+    },
+    {
+      "path": "docs/deliverable-2/finish-plan.md",
+      "sha256": "9ae9eccb7612118ff1e5f3c152aba5ab6b22314b9b10d81e3bdb90df32576ba8"
+    },
+    {
+      "path": "docs/features.md",
+      "sha256": "adfc210c0a236274279a875e507ed07958a9bd78a54c9525897500d343b247a7"
+    },
+    {
+      "path": "docs/sprints/sprint-1/contracts.md",
+      "sha256": "864c2e32db5b62da0ce6f6e5cb0424d93d57ec2cf80367a9f88ddf56757e0e5b"
+    },
+    {
+      "path": "docs/sprints/sprint-2/contracts.md",
+      "sha256": "2556a80b48af5fbbbe1e99e1769d72524340c2205b605f550669f04271b10c0c"
+    },
+    {
+      "path": "docs/sprints/sprint-3/contracts.md",
+      "sha256": "0f421f0eb3c1ff667662fb611610eba12794210835a41957157c125cb0d06c01"
+    },
+    {
+      "path": "docs/srs.md",
+      "sha256": "d6cc5af3f7556c468d52eb4290f4081bd7e75f838a9fc8707c606e05b5198823"
+    },
+    {
+      "path": "docs/system-sds.md",
+      "sha256": "704a990426a660ded7e6be0c3d21635d409d7795875bdcf34381ca9f764b0d0b"
+    },
+    {
+      "path": "docs/traceability.md",
+      "sha256": "5b55c0fdb26f4173a945289a5c875155d1c9a0251eb41de44e562b28738944b6"
+    },
+    {
+      "path": "README.md",
+      "sha256": "860c7fd6a00c321eb59564283fec3f135719a21d82d149dbb3bd4be121567182"
+    }
+  ],
+  "generatorSha256": "47d0620cd1638c6108ea12b25366c4508338bd0a25b08483257454ffd4d79067"
+}
