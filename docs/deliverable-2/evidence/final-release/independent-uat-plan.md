@@ -1,33 +1,41 @@
 # Final-version independent UAT plan
 
-**Status:** planned; target candidate is deployed, but no independent UAT has been performed. This file is a test plan, not acceptance evidence. The tester must be independent of the code change being tested and must identify themself.
+**Status:** Results recorded from live UI checks on 2026-12-10; formal independent acceptance remains pending. Codex operated the UI after Kittakorn entered the test-account logins. Kittakorn is the named tester at the user's request. The plan requires an independent tester; that independence and Kittakorn's sign-off have not been established.
 
-## Release identity (complete before testing)
+## Release identity
 
-- Tester name and role:
-- Date/time/timezone:
-- Main commit: `364f0ca8418d770663202b3235384e072ff0019f` (tag pending acceptance)
-- Cloud Run revision and traffic allocation: `approvals-r48476024627-1` (100%)
-- Current image digest: `sha256:f465b459750728630340fc0a24c5e4a00151a0765ca35be4ec48227bd5b4783d`
+- Named tester: Kittakorn (ME), as requested; Codex captured/operated the UI. Test-account credentials were entered by the user and are not included here.
+- Date/time/timezone: 2026-12-10, approximately 17:56–18:05 Asia/Bangkok. Application history timestamps below are UTC where shown.
+- Main commit: `9cc3b6c740333a906bf0cff11657e0cb90c73624` (verified from live `/api/version`)
+- Cloud Run revision: Target supplied in the request: `approvals-r48479885134-1`; not independently exposed by the app endpoints used.
+- Traffic allocation: Not verified.
+- Current image digest: Not verified.
 - App URL: https://approvals-ia5ybuqdoq-as.a.run.app
-- Browser/device:
-- Evidence folder:
+- Browser/device: Windows, Codex in-app browser.
+- Evidence: Sanitized UI response text and saved histories are transcribed below. No screenshots or numeric HTTP status codes were captured.
 
-The deployment workflow [48476024627](https://github.com/Lathapol/sprint-group-work/actions/runs/48476024627) and a separate read-only request verified that `/api/version` returns `364f0ca8418d770663202b3235384e072ff0019f` and `/api/health` returns status `ok` on revision `approvals-r48476024627-1`. This image was rebuilt from the same source commit as the prior candidate. The independent tester must verify these again before running any case. Stop and record a blocker on mismatch; do not test a stale revision as final.
+Live release checks:
+
+- `GET /api/version` visible response: `{"data":{"commit":"9cc3b6c740333a906bf0cff11657e0cb90c73624"}}`
+- `GET /api/health` visible response: `{"data":{"status":"ok"}}`
+- The app UI did not expose numeric HTTP status codes or the Cloud Run revision. The target revision and traffic allocation therefore remain unverified.
+- The previous plan values (commit `364f0ca8418d770663202b3235384e072ff0019f`, revision `approvals-r48476024627-1`, and image digest `sha256:f465b459750728630340fc0a24c5e4a00151a0765ca35be4ec48227bd5b4783d`) describe the older candidate and are superseded for this run.
 
 ## Cases
 
-| ID | Setup and action | Expected result | Actual result / evidence |
-|---|---|---|---|
-| UAT-F-01 | Log in as a synthetic Requester; submit a valid request below THB 50,000; reload and open the saved record/history. | Login succeeds; request is persisted Pending/unassigned and remains visible after reload. | Pending |
-| UAT-F-02 | In isolated synthetic data, submit THB 49,999.99; have one Reviewer claim and approve. | Single-stage approval reaches Approved; summary/history show one final Reviewer. | Pending |
-| UAT-F-03 | Submit THB 50,000.00; Reviewer A claims and performs first approval; Reviewer A attempts second decision; Reviewer B performs final decision. | Record waits for a second different Reviewer; first Reviewer cannot complete it; Reviewer B can; history and summary identify both stages and final actor. | Pending |
-| UAT-F-04 | As a Requester, attempt a protected Reviewer action and retrieve another Requester's record. | Backend denies the role operation and hides the cross-owner record; record and history are unchanged. Record exact status codes. | Pending |
-| UAT-F-05 | Attempt a decision with a blank rejection/return reason; then correct it and continue using the valid workflow. | Blank reason is rejected with a field error and no mutation; valid reason is saved in history. | Pending |
-| UAT-F-06 | Re-read the test records, full histories, and summary after the final redeploy/restart. | Saved fields, actors, timestamps, reasons, histories and counts match the before-deploy baseline, except for intentionally created synthetic test records. | Pending |
+| ID | Setup and action | Expected result | Actual result / sanitized evidence | Result / data change |
+|---|---|---|---|---|
+| UAT-F-01 | Sign in as requester1; submit a valid request below THB 50,000; reopen from the request list. | Login succeeds; request is persisted Pending/unassigned and remains visible. | Request #29, “Kittakorn UAT-F-01 normal request 2026-12-10,” PURCHASE, THB 125.50. Detail and list showed **Pending**, reviewer **Unassigned**. History: “Created → Pending requester1 (REQUESTER)” at 2026-12-10 10:56:16 UTC. Sanitized response: `Status: Pending | Amount: 125.5 | Reviewer: Unassigned`. It remained visible after navigating back to the list. | **PASS** for create/save/list visibility. Data changed: #29 created. Later used in F-05 and is now Rejected; the pending result was captured before that follow-on. HTTP code: not captured. |
+| UAT-F-02 | Use synthetic request for THB 49,999.99; one Reviewer claims and approves. | Single-stage approval reaches Approved; history shows one final Reviewer. | Pre-existing request #27, “Final UAT agent-run F02 below 50000 2026-12-10,” showed THB 49,999.99, **Approved**, reviewer1. History: Created → Pending requester1 at 03:18:05 UTC; Pending → In review reviewer1 at 03:23:44 UTC; In review → Approved reviewer1 at 03:23:58 UTC. Sanitized response: `Status: Approved | Amount: 49999.99 | Final reviewer: reviewer1`. Reopened after the release check; request and history remained visible. | **PASS (observed existing run)**. Data changed: no. Original action is recorded as “agent-run”; it is not attributed to Kittakorn. HTTP code: not captured. |
+| UAT-F-03 | Submit THB 50,000; reviewer1 claims and approves first stage; inspect same-reviewer controls; reviewer2 completes. | Waits for a different Reviewer; reviewer1 cannot complete second stage; reviewer2 can; history shows both actors. | Fresh request #30, “Kittakorn UAT-F-03 fresh threshold 2026-12-10,” was Pending/unassigned. reviewer1 claimed at 11:01:01 UTC and approved at 11:01:04 UTC; state became **Awaiting second approval** and the first approval was attributed to reviewer1. On reviewer1's page, no decision controls were shown in that state. reviewer2's page stated “a different Reviewer must make the final decision” and exposed “Approve as second Reviewer.” After approval, request #30 was **Approved**. History ended “Awaiting second approval → Approved reviewer2 (REVIEWER)” at 11:03:33 UTC. Sanitized response: `First approval recorded; distinct second approval required.` then `Approved; first reviewer1; final reviewer2`. | **PASS at UI level** for the distinct-reviewer workflow. Data changed: #30 created and approved. A direct duplicate API decision was not attempted; backend response/status code is not captured. |
+| UAT-F-04 | As requester1, attempt a Reviewer action and retrieve a record owned by requester2. | Backend denies the role operation; cross-owner record is hidden; record/history unchanged. Record exact status codes. | Confirmed requester2 owns request #14 (“Hello”), Pending, history “Created → Pending requester2 (REQUESTER)” at 2026-11-23 17:14:17 UTC. As requester1, opening `/requests/14` displayed **“Request not found.”** Requester1's own request detail showed a “Withdraw request” control and no Reviewer decision controls. No request or history mutation observed. The protected Reviewer API operation itself was not attempted. | **PARTIAL**: cross-owner hiding passed in UI; protected backend role-denial sub-check **not verified**. Data changed: no. Numeric HTTP codes: not captured. |
+| UAT-F-05 | With an assigned Reviewer, try Reject with a blank reason; then supply a reason and proceed. | Blank reason is rejected with a field error and no decision mutation; valid reason is saved in history. | reviewer1 claimed request #29 at 11:01:28 UTC. Blank Reject showed **“Enter a valid decision reason.”** State stayed **In review** and history still contained only creation and claim entries. After supplying “Synthetic UAT: rejection confirmed after blank-reason validation.”, reviewer1 rejected it at 11:01:33 UTC; detail and history displayed that reason. Sanitized response: `Enter a valid decision reason.` then `In review → Rejected reviewer1 (REVIEWER), reason saved`. | **PASS** for UI validation and saved valid reason. Data changed: #29 claimed and rejected after the blank attempt. Numeric HTTP codes: not captured. |
+| UAT-F-06 | Re-read saved requests and histories after the deployed release check. | Saved fields, actors, timestamps, reasons, histories and counts match a before-deploy baseline, except intentional test records. | Reopened pre-existing request #27 and #28 after verifying the live commit. #27 remained THB 49,999.99, Approved by reviewer1, with all three history transitions. #28 remained THB 50,000, Approved, first approval reviewer1, final reviewer reviewer2, with all four transitions. Sanitized response: `#27 Approved / reviewer1; #28 Approved / first reviewer1 / final reviewer2; histories visible after release check`. Fresh records #29 and #30 are intentional additions from this run. No before-deploy export/screenshot was available for a full field-by-field comparison, and summary counts were not compared. | **PARTIAL**: retention of pre-existing requests and histories observed; complete baseline/count comparison not verified. Data changed: #29 and #30 intentionally; #27 and #28 unchanged. Numeric HTTP codes: not captured. |
 
-Use only approved synthetic accounts/records. Never copy real passwords, tokens, or database connection strings into the report. Record every failure and retry rather than replacing failed evidence.
+## Evidence and remaining acceptance work
 
-## Result record
-
-For each case, record: case ID; tester; start condition; exact steps; expected result; actual result; pass/fail/blocked; HTTP status where applicable; timestamp; final commit/revision; screenshot or sanitized response path; whether data changed. The tester should sign or explicitly approve the final report.
+- Sanitized response strings and history entries are included inline above; passwords, tokens, and connection strings are omitted.
+- No screenshot files were captured. The app UI/accessibility state did not expose exact HTTP status codes.
+- The requested Cloud Run revision, traffic allocation, image digest, direct backend denial for a Requester Reviewer action, and full before/after persistence baseline remain unverified.
+- The tester-independence requirement in this plan remains unresolved. Codex operated the UI; Kittakorn entered account logins and is named at the user's request. A qualified independent tester must review/perform the required checks and identify themself before formal acceptance.
+- Kittakorn must explicitly review and approve the final report. Review/approval of the final delivery PDF and video is still pending; the video was not provided for this run.
