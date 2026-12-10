@@ -20,7 +20,7 @@
     "uatVerification": "Kittakorn's six-case independent human self-attestation is recorded in PR #122; human-run screenshots/responses were not supplied."
   },
   "pdf": "final_delivery_sec31_EN-003_P5_REVIEW_2026-12-10.pdf",
-  "pdfSha256": "807167a022ed6a6f979440225a47a2dddd49b9d74a32831eb7f8c3f02584d67e",
+  "pdfSha256": "13af992a7b7cae70564da4b73d0b2e90f2bd8761f839a48219d326d106e0ff4f",
   "sectionPages": {
     "contents": 2,
     "part-a": 4,
@@ -49,8 +49,8 @@
     "d-agent-uat": 73,
     "d-uat": 76,
     "d-setup": 79,
-    "part-e": 81,
-    "e-video": 81
+    "part-e": 82,
+    "e-video": 82
   },
   "sourceFiles": [
     {
@@ -75,7 +75,7 @@
     },
     {
       "path": "docs/deliverable-2/evidence/final-release/independent-uat-plan.md",
-      "sha256": "df142e75d5c7fe558ebea8e23d54ab9bf9765d8cfaea65b2c6e6b25dc13eef27"
+      "sha256": "979d9d6f9b23fd8271dfef3654b6fc6309512efde1592ebea3362b4ae43f7a55"
     },
     {
       "path": "docs/deliverable-2/evidence/final-release/independent-uat-report.md",
@@ -123,7 +123,7 @@
     },
     {
       "path": "docs/srs.md",
-      "sha256": "e83f8a1ec8ffdf92478753d8b970927d279be6830966ba8084cfee8467c2920c"
+      "sha256": "6503d5e4d8cb4fa10592416578a4f267bdf0ac087bdbf97ddeab1aa5753fe067"
     },
     {
       "path": "docs/system-sds.md",

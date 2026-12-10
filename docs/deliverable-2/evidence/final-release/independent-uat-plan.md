@@ -7,9 +7,9 @@
 - Independent tester and sign-off: Kittakorn (ME), self-attested in this chat on 2026-12-10 that all six UAT cases were independently completed and passed. This is a recorded self-attestation; no human-run artifacts were supplied.
 - Separate Codex-observed run date/time/timezone: 2026-12-10, approximately 17:56–18:05 Asia/Bangkok. Application history timestamps below are UTC where shown.
 - Main commit: `9cc3b6c740333a906bf0cff11657e0cb90c73624` (verified from live `/api/version`)
-- Cloud Run revision: `approvals-r48479885134-1` (verified separately with `gcloud run services describe`).
-- Traffic allocation: 100% (verified separately with `gcloud run services describe`).
-- Current image digest: `sha256:24e28a3a4b0d28087aa2ac7a32036772a27e76c8a9c697bf307283679da94149` (deployment record).
+- Cloud Run revision: Target supplied in the request: `approvals-r48479885134-1`; not independently exposed by the app endpoints used for this UAT trace.
+- Traffic allocation: Not independently checked during this UAT trace; see the separate deployment evidence in the final-release section.
+- Current image digest: Not independently checked during this UAT trace; see the separate deployment evidence in the final-release section.
 - App URL: https://approvals-ia5ybuqdoq-as.a.run.app
 - Browser/device: Windows, Codex in-app browser.
 - Evidence: Sanitized UI response text and saved histories are transcribed below. No screenshots or numeric HTTP status codes were captured.
@@ -18,7 +18,7 @@ Live release checks:
 
 - `GET /api/version` visible response: `{"data":{"commit":"9cc3b6c740333a906bf0cff11657e0cb90c73624"}}`
 - `GET /api/health` visible response: `{"data":{"status":"ok"}}`
-- The app UI did not expose numeric HTTP status codes or the Cloud Run revision. A separate Cloud Run CLI check confirmed the revision, 100% traffic allocation, and image digest recorded above.
+- The app UI did not expose numeric HTTP status codes or Cloud Run revision metadata, so this UAT trace does not independently verify the target revision or traffic allocation. Separate deployment evidence is recorded in the final-release section.
 - The previous plan values (commit `364f0ca8418d770663202b3235384e072ff0019f`, revision `approvals-r48476024627-1`, and image digest `sha256:f465b459750728630340fc0a24c5e4a00151a0765ca35be4ec48227bd5b4783d`) describe the older candidate and are superseded for this run.
 
 ## Cases
@@ -36,7 +36,7 @@ Live release checks:
 
 - Sanitized response strings and history entries are included inline above; passwords, tokens, and connection strings are omitted.
 - No screenshot files were captured. The app UI/accessibility state did not expose exact HTTP status codes.
-- The UAT UI did not expose deployment metadata; separate Cloud Run checks verified revision `approvals-r48479885134-1`, 100% traffic, and the image digest. The protected backend denial for a Requester Reviewer action was not attempted in the Codex-observed run, and no saved before/after baseline was available there.
+- Within this UAT trace, the target Cloud Run revision, traffic allocation and image digest were not independently checked. Separate deployment evidence is recorded in the final-release section. The direct backend denial for a Requester Reviewer action and a full before/after persistence baseline also remain unverified in these traces.
 - Kittakorn's independent human UAT and report sign-off are recorded as his self-attestation in this chat. This records his statement and does not independently verify his human-run actions.
 - The detailed screenshots/responses and numeric status codes from Kittakorn's human-run cases were not supplied. The transcripts in the case rows are Codex-observed evidence and remain separately attributed.
-- Kittakorn’s sign-off in this record is only for the UAT report. Review/approval of the final delivery PDF and video remains pending; the linked video was not part of the UAT run.
+- Review/approval of the final delivery PDF and video remains pending; the video was not provided for this run.
