@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "tester": "Kittakorn Poungpien",
+  "independentTester": true,
+  "attestationType": "Human tester self-attestation; no screenshots or saved human-run responses supplied.",
+  "attestedOn": "2026-12-10",
+  "testedCommit": "9cc3b6c740333a906bf0cff11657e0cb90c73624",
+  "testedTag": "final-delivery-2026-12-10",
+  "testedRevision": "approvals-r48479885134-1",
+  "cases": [
+    { "id": "UAT-F-01", "result": "PASS", "expected": "Valid request below THB 50,000 is saved Pending/unassigned and remains visible after reload.", "actual": "Kittakorn self-attests that expected behavior occurred; no human-run artifact supplied." },
+    { "id": "UAT-F-02", "result": "PASS", "expected": "THB 49,999.99 request is approved in one stage by one Reviewer.", "actual": "Kittakorn self-attests that expected behavior occurred; no human-run artifact supplied." },
+    { "id": "UAT-F-03", "result": "PASS", "expected": "At THB 50,000, a different Reviewer completes the second approval and both stages are recorded.", "actual": "Kittakorn self-attests that expected behavior occurred; no human-run artifact supplied." },
+    { "id": "UAT-F-04", "result": "PASS", "expected": "Requester role actions are denied by the backend; another Requester's record is hidden and unchanged.", "actual": "Kittakorn self-attests that expected behavior occurred; no human-run artifact supplied." },
+    { "id": "UAT-F-05", "result": "PASS", "expected": "Blank decision reason is rejected without mutation; a valid reason is saved in history.", "actual": "Kittakorn self-attests that expected behavior occurred; no human-run artifact supplied." },
+    { "id": "UAT-F-06", "result": "PASS", "expected": "Saved requests, histories and counts remain equivalent across the release redeployment, except intentional test data.", "actual": "Kittakorn self-attests that expected behavior occurred; no human-run artifact supplied." }
+  ],
+  "humanRunArtifactsAvailable": false,
+  "reportPr": "https://github.com/Lathapol/sprint-group-work/pull/122"
+}

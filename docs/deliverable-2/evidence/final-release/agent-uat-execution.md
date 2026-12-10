@@ -1,6 +1,6 @@
 # Agent-executed live UAT record
 
-**Disposition: Agent-run UAT complete — all six live cases passed. Independent human acceptance remains outstanding.**
+**Disposition: Agent-run UAT complete — all six live cases passed. This record is not itself independent human acceptance; Kittakorn's separate six-case self-attestation is recorded in PR #122.**
 
 This run was performed at the user's direction through the Copilot browser panel. The user entered the approved synthetic account credentials; no credentials or tokens are recorded here. The execution was performed by an AI assistant and is **not independent human UAT or course sign-off**.
 
@@ -51,4 +51,4 @@ Unauthenticated checks were also performed against the same app: `GET /api/reque
 
 ## Acceptance status
 
-This record documents actual agent-run observations only. The user stated acceptance of these results; that is user acceptance of the report, not independent human test execution or course sign-off. The persistence comparison passed, but no final release tag or independent acceptance is asserted. Keep issue #115 open until independent human review/acceptance, final release freeze, both student sign-offs, and submission evidence are complete.
+This record documents agent-run observations only. Kittakorn's separate six-case human self-attestation and UAT report sign-off are recorded in PR #122; no human-run screenshots or saved responses were supplied, and this is not instructor/course sign-off. The persistence comparison in this agent run passed. The assessed release is now frozen by tag `final-delivery-2026-12-10`. Keep issue #115 open until both students review/approve the final PDF and video and the required submission evidence is complete.

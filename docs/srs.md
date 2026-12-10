@@ -1,9 +1,9 @@
 # Software Requirements Specification
 
 **Product:** Workflow and Approval System (university department)
-**Version:** 0.5 (verification status refresh) | **Date:** 9 December 2026 | **Theme:** 5. Workflow and Approval System
+**Version:** 0.6 (final-release evidence refresh) | **Date:** 10 December 2026 | **Theme:** 5. Workflow and Approval System
 
-Current deployed candidate: main `364f0ca8418d770663202b3235384e072ff0019f`, deployment run `48334779324`, revision `approvals-r48334779324-1`, 100% traffic. This specification includes the whole product and retains any unimplemented or unverified targets. The candidate passed CI, migration and read-only live smoke; independent final UAT and submission acceptance remain pending. See the [complete result matrix](traceability.md), [baseline audit](deliverable-2/baseline-audit.md) and [F-11 evidence](deliverable-2/evidence/F11/README.md).
+Current deployed candidate: main `9cc3b6c740333a906bf0cff11657e0cb90c73624`, tag `final-delivery-2026-12-10`, deployment run `48479885134`, revision `approvals-r48479885134-1`, 100% traffic. This specification includes the whole product and retains any unimplemented or unverified targets. CI, migration and read-only live smoke passed. Application source is unchanged from `364f0ca8418d770663202b3235384e072ff0019f`; Kittakorn's six-case UAT self-attestation is recorded in PR #122, but human-run artifacts were not supplied. Final PDF/video reviews and submission sign-offs remain pending. See the [complete result matrix](traceability.md), [baseline audit](deliverable-2/baseline-audit.md) and [F-11 evidence](deliverable-2/evidence/F11/README.md).
 
 ## 1. Stakeholder problem and context
 
@@ -22,7 +22,7 @@ Each account has exactly one role. There is no administrator role in this produc
 
 ## 3. Scope and exclusions
 
-**In scope (whole product):** authentication and role-based access; request submission with category and amount; reviewer queue and claiming; approve/reject decisions with reasons; append-only history log and visible chronology; return/edit/resubmission; filtering/search; second approval stage; decision summaries; persistence, reproducible delivery and hardening. F-01 through F-11 are present on the deployed candidate above; historical verification and remaining gaps are scoped per version in the traceability matrix. Final independent acceptance is outstanding. No Sprint 2 feature was moved to Sprint 3. Lab 7's F-12 maintenance change is documented separately and is not a new Final Project feature.
+**In scope (whole product):** authentication and role-based access; request submission with category and amount; reviewer queue and claiming; approve/reject decisions with reasons; append-only history log and visible chronology; return/edit/resubmission; filtering/search; second approval stage; decision summaries; persistence, reproducible delivery and hardening. F-01 through F-11 are present on the deployed candidate above; historical verification and remaining gaps are scoped per version in the traceability matrix. Kittakorn's six-case UAT self-attestation is recorded in PR #122; human-run artifacts were not supplied. Final PDF/video review and submission sign-offs remain outstanding. No Sprint 2 feature was moved to Sprint 3. Lab 7's F-12 maintenance change is documented separately and is not a new Final Project feature.
 
 **Exclusions:** self-registration, password recovery, email verification, user administration, multiple roles per account, file attachments, email or other notifications, real payment or budget systems, any external API, multi-department support.
 
@@ -46,7 +46,7 @@ Each account has exactly one role. There is no administrator role in this produc
 | FR-14 | The assigned Reviewer can return an In Review request to its Requester with a reason. |
 | FR-15 | Only the owner can edit a Returned request and resubmit it directly to In Review with the same Reviewer; the old return reason remains in history. |
 | FR-16 | Authorized request lists can be filtered by current state, category and inclusive UTC creation dates and searched by literal case-insensitive title/justification text; all supplied filters combine with AND and cannot widen ownership. |
-| FR-17 | Requests at or above THB 50,000.00 require a second approval from a different Reviewer. PR #116 implements this; release verification is pending. |
+| FR-17 | Requests at or above THB 50,000.00 require a second approval from a different Reviewer. PR #116 implements this; the tagged release passed CI, migration, deployment and live smoke checks. UAT evidence and its limitations are recorded separately in the final-release report. |
 | FR-18 | A Reviewer can view global counts by current state and category and terminal decisions attributed to the final decision's Reviewer. One request contributes once; unmatched legacy terminal decisions are explicitly unattributed. All totals come from one database snapshot. |
 | FR-19 (CR-L7-01, proposed) | A Requester can withdraw their own unclaimed Pending request. The request remains stored and auditable in a final Withdrawn state. |
 
@@ -132,10 +132,10 @@ Each account has exactly one role. There is no administrator role in this produc
 | 0.1 | 5 Nov 2026 | First draft from Issue #1 decisions D-01 to D-13. |
 | 0.2 | 24 Nov 2026 | Record user resolutions Q-01 same reviewer and Q-02 inclusive THB50,000 threshold; acknowledge prior Q-03 design resolution. No new feature implementation/acceptance claimed. Detailed Sprint 2/3 contracts are pending review; full integrated baseline refresh remains #74. |
 | 0.3 | 25 Nov 2026 | #74 complete baseline refresh against deployed source: actual Returned workflow, filter/report semantics, current five states and Node runner; preserve all 40 requirement IDs and unimplemented F-09/F-11 targets. Earlier versions remain in Git. |
+| 0.4 | 26 Nov 2026 | Baseline F-10 deployment and proposed CR-L7-01 verification snapshot; its historical statements are superseded by the current addendum. |
+| 0.5 | 9 Dec 2026 | Update deployed F-09 provenance and issue #114 evidence. Retain the NFR-07 teammate clean-clone gap and independent acceptance caveat. |
+| 0.6 | 10 Dec 2026 | Bind the specification status to the deployed final-delivery candidate and record the current independent-acceptance status. No product behavior changed in this documentation update. |
 
 ## 11. Verification and outstanding scope
 
 The assessed baseline remains 40 requirements (18 FR, 14 BR, 8 NFR); CR-L7-01 adds one FR and one BR. The [matrix](traceability.md) records actual tests, evidence/version and remaining gaps. F-09 is merged and deployed; run 48302141993 passed migration and live smoke. Issue #114's local verification records per-scenario 1,000-fixture list p95 below 500 ms, selected form/error/busy/conflict checks, create boundaries, self-review/race tests, a synthetic bcrypt/log audit and a full-history process restart. Kittakorn's clean-clone verification at `e9fb9c32b2e5563a8b353650391dbbd4f31e0946` passed README setup, build, auth checks, and all 41 API/DB tests on macOS 13.7.8, while `npx playwright install chromium` and the 8 E2E tests failed because Playwright 1.65.0 does not support Chromium on `mac13`. Independent course acceptance and the final submitted PDF remain separate.
-
-| 0.4 | 26 Nov 2026 | Baseline F-10 deployment and proposed CR-L7-01 verification snapshot; its historical statements are superseded by the current addendum. |
-| 0.5 | 9 Dec 2026 | Update deployed F-09 provenance and issue #114 evidence. Retain the NFR-07 teammate clean-clone gap and independent acceptance caveat. |

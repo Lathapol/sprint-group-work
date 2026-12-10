@@ -1,0 +1,20 @@
+{
+  "status": "PUBLISHED",
+  "platform": "YouTube",
+  "url": "https://youtu.be/roS-MJ-ALBA",
+  "linkAccessVerified": true,
+  "accessCheck": "Unauthenticated watch page returned HTTP 200; YouTube oEmbed returned title and creator.",
+  "durationSeconds": 238,
+  "bothStudentsPresentTogether": null,
+  "twoReviewerFlowConfirmedByUser": true,
+  "timestampIndex": [
+    { "seconds": 0, "label": "Local app sign-in page", "verified": true },
+    { "seconds": 32, "label": "Requester enters a THB 50,000 purchase request", "verified": true },
+    { "seconds": 63, "label": "Reviewer 1 opens the pending request and claims it", "verified": true },
+    { "seconds": 95, "label": "Review list shows the request status", "verified": true },
+    { "seconds": 125, "label": "Rejection reason validation", "verified": true },
+    { "seconds": 166, "label": "Requester 2 request list", "verified": true },
+    { "seconds": 215, "label": "Reviewer 2 sign-in", "verified": true },
+    { "seconds": 230, "label": "Cloud Run revision history", "verified": true }
+  ]
+}

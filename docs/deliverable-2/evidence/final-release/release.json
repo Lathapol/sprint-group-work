@@ -1,16 +1,18 @@
 {
-  "status": "DEPLOYED_CANDIDATE",
-  "commit": "364f0ca8418d770663202b3235384e072ff0019f",
-  "tag": null,
+  "status": "VERIFIED",
+  "commit": "9cc3b6c740333a906bf0cff11657e0cb90c73624",
+  "tag": "final-delivery-2026-12-10",
   "url": "https://approvals-ia5ybuqdoq-as.a.run.app",
-  "revision": "approvals-r48476024627-1",
+  "revision": "approvals-r48479885134-1",
   "trafficPercent": 100,
   "ci": "PASS",
   "migration": "PASS",
-  "imageDigest": "sha256:f465b459750728630340fc0a24c5e4a00151a0765ca35be4ec48227bd5b4783d",
+  "imageDigest": "sha256:24e28a3a4b0d28087aa2ac7a32036772a27e76c8a9c697bf307283679da94149",
   "health": "PASS",
   "version": "PASS",
-  "deploymentRun": "https://github.com/Lathapol/sprint-group-work/actions/runs/48476024627",
-  "deployedAt": "2026-12-10T05:04:24Z",
-  "smokeTest": "PASS"
+  "deploymentRun": "https://github.com/Lathapol/sprint-group-work/actions/runs/48479885134",
+  "deployedAt": "2026-12-10T05:34:28Z",
+  "smokeTest": "PASS",
+  "applicationSourceUnchangedFrom": "364f0ca8418d770663202b3235384e072ff0019f",
+  "uatVerification": "Kittakorn's six-case independent human self-attestation is recorded in PR #122; human-run screenshots/responses were not supplied."
 }

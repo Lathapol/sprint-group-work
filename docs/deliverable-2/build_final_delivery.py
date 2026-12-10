@@ -20,6 +20,7 @@ def build(output: Path, require_complete=False):
     signoff_path = EVIDENCE / 'student-signoffs.json'
     ready = False
     blockers = []
+    uat_check = {}
     if all(p.exists() for p in (release_path, uat_path, video_path, signoff_path)):
         release_check = json.loads(release_path.read_text(encoding='utf-8'))
         uat_check = json.loads(uat_path.with_suffix('.json').read_text(encoding='utf-8')) if uat_path.with_suffix('.json').exists() else {}
@@ -61,6 +62,14 @@ def build(output: Path, require_complete=False):
             raise SystemExit('Cannot build submission edition; release, matching passing UAT, published video and both student sign-offs must pass the final content checks. Missing: ' + ', '.join(blockers))
     release = json.loads(release_path.read_text(encoding='utf-8')) if release_path.exists() else {}
     common.INPUTS.clear()
+    if ready:
+        report_state = 'FINAL CONTENT REVIEW REQUIRED - not submitted'
+    elif release.get('status') == 'VERIFIED' and uat_check.get('status') == 'PASS':
+        report_state = 'PREPARATION DRAFT - final PDF/video approval, both-student presence and student sign-offs are incomplete'
+    elif release.get('status') == 'DEPLOYED_CANDIDATE':
+        report_state = 'PREPARATION DRAFT - independent UAT, video and student sign-offs are incomplete'
+    else:
+        report_state = 'PREPARATION DRAFT - final release, independent UAT, video and student sign-offs are incomplete'
     story = [common.Spacer(1, 36), common.p('CPE 334<br/>Final Project Delivery', 'Cover'),
              common.p('Complete integrated product release', 'Section'),
              common.p('**Workflow and Approval System - Theme 5**'), common.Spacer(1, 12)]
@@ -69,7 +78,7 @@ def build(output: Path, require_complete=False):
               common.p('**' + ('Final release' if release.get('status') == 'VERIFIED' else 'Deployed candidate') + ':** ' + str(release.get('tag') or 'tag pending final acceptance') + ' / ' + str(release.get('commit', 'PENDING'))),
               common.p('**Deployed revision:** ' + str(release.get('revision', 'PENDING DEPLOYMENT'))),
               common.p('**Application:** ' + str(release.get('url', 'PENDING DEPLOYMENT'))),
-              common.p('**Report state:** ' + ('FINAL CONTENT REVIEW REQUIRED - not submitted' if ready else ('PREPARATION DRAFT - independent UAT, video and student sign-offs are incomplete' if release.get('status') == 'DEPLOYED_CANDIDATE' else 'PREPARATION DRAFT - final release, independent UAT, video and student sign-offs are incomplete')), 'Caption'),
+              common.p('**Report state:** ' + report_state, 'Caption'),
               common.PageBreak(), common.heading('Contents and rubric navigation', 'contents', 0)]
     toc = common.TableOfContents(); toc.levelStyles = [common.styles['TOCMain'], common.styles['TOCSub']]
     story += [toc, common.p('Rubric: Part A 35, Part B 15, Part C 20, Part D 20, Part E 10 (100 total). Page references below are internal to this PDF.', 'SmallText')]
@@ -78,7 +87,7 @@ def build(output: Path, require_complete=False):
     story += common.markdown('docs/features.md', 'A1. Feature completion and current status', 'a-features')
     story += common.markdown('docs/deliverable-2/evidence/final-release/README.md', 'A2. Final release identity and runtime evidence', 'a-release')
     story += common.markdown('docs/deliverable-2/evidence/final-release/agent-uat-execution.md', 'A3. Agent-executed live UAT results', 'a-agent-uat')
-    story += common.markdown('docs/deliverable-2/evidence/final-release/independent-uat-report.md' if uat_path.exists() else 'docs/deliverable-2/evidence/final-release/independent-uat-plan.md', 'A4. Independent UAT plan and acceptance status', 'a-uat')
+    story += common.markdown('docs/deliverable-2/evidence/final-release/independent-uat-report.md' if uat_path.exists() else 'docs/deliverable-2/evidence/final-release/independent-uat-plan.md', 'A4. Independent UAT report and tester attestation', 'a-uat')
     story += common.markdown('docs/deliverable-2/evidence/F11/README.md', 'A5. Performance, usability, security and persistence checks', 'a-f11')
     screenshots = [
         ('final-release/screenshots/requester-created.png', 'A-DEMO-01: synthetic Requester result saved on the final release.'),
@@ -94,8 +103,9 @@ def build(output: Path, require_complete=False):
     story += common.markdown('docs/deliverable-2/continuity-register.md', 'B1. Sprint history and continuity register', 'b-continuity')
     story += common.markdown('docs/deliverable-2/finish-plan.md', 'B2. Delivery plan, dependencies and ownership', 'b-plan')
     story += common.markdown('docs/deliverable-2/evidence/final-release/team-contributions.md', 'B3. Contribution table and selected review chains', 'b-team')
-    story += common.markdown('docs/deliverable-2/evidence/F07/README.md', 'B4. Sprint 2 domain rule TDD and test record', 'b-tdd')
-    story += common.markdown('docs/ai_use.md', 'B5. Complete AI-use declaration', 'b-ai')
+    story += common.markdown('docs/deliverable-2/evidence/final-release/student-signoffs.md', 'B4. Final release review and student sign-offs', 'b-signoffs')
+    story += common.markdown('docs/deliverable-2/evidence/F07/README.md', 'B5. Sprint 2 domain rule TDD and test record', 'b-tdd')
+    story += common.markdown('docs/ai_use.md', 'B6. Complete AI-use declaration', 'b-ai')
 
     story += common.part('Part C - Final requirements and verification traceability (20)', 'part-c')
     for rel, title, key in [
@@ -110,7 +120,7 @@ def build(output: Path, require_complete=False):
     story += common.part('Part D - Final QA and Product Definition of Done (20)', 'part-d')
     story += common.markdown('docs/deliverable-2/evidence/final-release/qa-and-dod.md', 'D1. Final QA, DoD, defects and technical debt', 'd-qa')
     story += common.markdown('docs/deliverable-2/evidence/final-release/agent-uat-execution.md', 'D2. Agent-executed live UAT results and blockers', 'd-agent-uat')
-    story += common.markdown('docs/deliverable-2/evidence/final-release/independent-uat-report.md' if uat_path.exists() else 'docs/deliverable-2/evidence/final-release/independent-uat-plan.md', 'D3. Independent acceptance plan and status', 'd-uat')
+    story += common.markdown('docs/deliverable-2/evidence/final-release/independent-uat-plan.md', 'D3. Detailed Codex observations, self-attestation and evidence gaps', 'd-uat')
     story += common.markdown('docs/README.md' if (ROOT/'docs/README.md').exists() else 'README.md', 'D4. Reproducible setup and operating guide', 'd-setup')
     if release.get('ciLog'):
         story += common.markdown(release['ciLog'], 'D5. Final CI and deployment excerpts', 'd-ci')

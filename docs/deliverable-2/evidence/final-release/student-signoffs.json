@@ -1,0 +1,18 @@
+{
+  "assessedCommit": "9cc3b6c740333a906bf0cff11657e0cb90c73624",
+  "assessedTag": "final-delivery-2026-12-10",
+  "students": [
+    {
+      "studentId": "67070503475",
+      "name": "Lathapol Srikhiao",
+      "approved": false,
+      "approval": "Pending each student's review of the current final-delivery PDF and video."
+    },
+    {
+      "studentId": "67070503401",
+      "name": "Kittakorn Poungpien",
+      "approved": false,
+      "approval": "Pending each student's review of the current final-delivery PDF and video."
+    }
+  ]
+}
