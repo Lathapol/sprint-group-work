@@ -24,4 +24,4 @@ Kittakorn attests that he independently performed and passed all six cases below
 
 ## Tester sign-off and evidence limits
 
-Kittakorn signs off on this UAT report and its six self-attested PASS results. This is a tester self-attestation; the report does not claim screenshots, response captures, or independent corroboration. Codex’s separate observed traces show that its F-04 backend-role denial and full before/after persistence comparisons were not captured; those gaps remain visible in the UAT plan. Kittakorn’s sign-off here does not approve the final PDF or video; both reviews are pending.
+Kittakorn signs off on this UAT report and its six self-attested PASS results. This is a tester self-attestation; the report does not claim screenshots, response captures, or independent corroboration. Codex’s separate observed traces show that its F-04 backend-role denial and full before/after persistence comparisons were not captured; those gaps remain visible in the UAT plan. The separate final PDF/video approvals reported by Lathapol on 10 December are recorded in `student-signoffs.md`.

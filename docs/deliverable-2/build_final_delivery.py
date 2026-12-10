@@ -21,6 +21,8 @@ def build(output: Path, require_complete=False):
     ready = False
     blockers = []
     uat_check = {}
+    video_check = {}
+    signoff_check = {}
     if all(p.exists() for p in (release_path, uat_path, video_path, signoff_path)):
         release_check = json.loads(release_path.read_text(encoding='utf-8'))
         uat_check = json.loads(uat_path.with_suffix('.json').read_text(encoding='utf-8')) if uat_path.with_suffix('.json').exists() else {}
@@ -65,7 +67,13 @@ def build(output: Path, require_complete=False):
     if ready:
         report_state = 'FINAL CONTENT REVIEW REQUIRED - not submitted'
     elif release.get('status') == 'VERIFIED' and uat_check.get('status') == 'PASS':
-        report_state = 'PREPARATION DRAFT - final PDF/video approval, both-student presence and student sign-offs are incomplete'
+        approved_ids = {item.get('studentId') for item in signoff_check.get('students', []) if item.get('approved') is True}
+        pending = []
+        if not {'67070503475', '67070503401'} <= approved_ids:
+            pending.append('student sign-offs')
+        if video_check.get('bothStudentsPresentTogether') is not True:
+            pending.append('confirmation that both students appear together in the video')
+        report_state = 'PREPARATION DRAFT - ' + ' and '.join(pending) + ' incomplete' if pending else 'PREPARATION DRAFT - final submission checks remain'
     elif release.get('status') == 'DEPLOYED_CANDIDATE':
         report_state = 'PREPARATION DRAFT - independent UAT, video and student sign-offs are incomplete'
     else:
