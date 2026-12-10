@@ -126,7 +126,7 @@ test('AC-11-02: form errors retain input, disable during save, and recover from 
     await page.getByLabel('Title', { exact: true }).fill(marker + ' successful retry');
     await expect(page.getByRole('button', { name: 'Save changes', exact: true })).toBeEnabled();
     await page.getByRole('button', { name: 'Save changes', exact: true }).click();
-    await expect(page.getByRole('status')).toContainText('Changes saved.');
+    await expect(page.getByRole('status').filter({ hasText: 'Changes saved. Resubmit when ready.' })).toBeVisible();
     await expect(page.getByLabel('Title', { exact: true })).toHaveValue(marker + ' successful retry');
   } finally {
     releasePost?.(); releasePatch?.(); releaseDecision?.();

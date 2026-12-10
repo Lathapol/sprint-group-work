@@ -2,7 +2,7 @@
 
 **Product:** Workflow and Approval System (university department) | **Version:** 0.5 | **Date:** 9 December 2026 | **Issue:** #74 baseline; #114 verification update
 
-Current deployed baseline at main `ea972260722f3f56a89f20fb4a34574c7559cd8e`, run `48302141993`, revision `approvals-r48302141993-1`. F-09 is included and passed automated live smoke. [SRS](srs.md), [inventory](features.md), [result matrix](traceability.md), [F-11 verification evidence](deliverable-2/evidence/F11/README.md). Prior v0.1 remains in Git.
+Current deployed candidate at main `364f0ca8418d770663202b3235384e072ff0019f`, run `48334779324`, revision `approvals-r48334779324-1`, 100% traffic. CI, migration, exact-image deployment and read-only live smoke passed. Independent final acceptance remains pending. See [SRS](srs.md), [inventory](features.md), [result matrix](traceability.md), and [F-11 verification evidence](deliverable-2/evidence/F11/README.md). Prior v0.1 remains in Git.
 
 ## 1. Architecture and modules
 

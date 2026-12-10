@@ -1,0 +1,131 @@
+{
+  "state": "preparation-draft",
+  "reportStatus": "preparation draft - not submitted",
+  "release": {
+    "status": "DEPLOYED_CANDIDATE",
+    "commit": "364f0ca8418d770663202b3235384e072ff0019f",
+    "tag": null,
+    "url": "https://approvals-ia5ybuqdoq-as.a.run.app",
+    "revision": "approvals-r48476024627-1",
+    "trafficPercent": 100,
+    "ci": "PASS",
+    "migration": "PASS",
+    "imageDigest": "sha256:f465b459750728630340fc0a24c5e4a00151a0765ca35be4ec48227bd5b4783d",
+    "health": "PASS",
+    "version": "PASS",
+    "deploymentRun": "https://github.com/Lathapol/sprint-group-work/actions/runs/48476024627",
+    "deployedAt": "2026-12-10T05:04:24Z",
+    "smokeTest": "PASS"
+  },
+  "pdf": "final_delivery_sec31_EN-003_P5_REVIEW.pdf",
+  "pdfSha256": "255c32a69fb2d015d6bcded99bd878425b78f9692f9590741caa5b8004e31c98",
+  "sectionPages": {
+    "contents": 2,
+    "part-a": 4,
+    "a-features": 4,
+    "a-release": 6,
+    "a-agent-uat": 8,
+    "a-uat": 11,
+    "a-f11": 12,
+    "part-b": 15,
+    "b-continuity": 15,
+    "b-plan": 18,
+    "b-team": 21,
+    "b-tdd": 23,
+    "b-ai": 24,
+    "part-c": 27,
+    "c-srs": 27,
+    "c-features": 33,
+    "c-sds": 36,
+    "c-s1": 42,
+    "c-s2": 47,
+    "c-s3": 51,
+    "c-matrix": 54,
+    "part-d": 69,
+    "d-qa": 69,
+    "d-agent-uat": 71,
+    "d-uat": 75,
+    "d-setup": 76,
+    "part-e": 79,
+    "e-video": 79
+  },
+  "sourceFiles": [
+    {
+      "path": "README.md",
+      "sha256": "860c7fd6a00c321eb59564283fec3f135719a21d82d149dbb3bd4be121567182"
+    },
+    {
+      "path": "docs/ai_use.md",
+      "sha256": "418238ffa8cfc8479f9b2bc5a5995fc4ea58613d13b7d50e476c7ec8a836da62"
+    },
+    {
+      "path": "docs/deliverable-2/continuity-register.md",
+      "sha256": "7406170223d42b71f2748bb4bd6cdea8f0aa94c22d4052735c17941fb8cd166a"
+    },
+    {
+      "path": "docs/deliverable-2/evidence/F07/README.md",
+      "sha256": "a6998f3dde2af1d03891aa559d7d6e9fe479d4653b0b7c65a057fde95434f51b"
+    },
+    {
+      "path": "docs/deliverable-2/evidence/F11/README.md",
+      "sha256": "4bae8470675da94f17fdf7e4f75f4d99a64527c8bd95859b48b064b094e6f890"
+    },
+    {
+      "path": "docs/deliverable-2/evidence/final-release/README.md",
+      "sha256": "5d96904e37161d0814a14fe03ca8f5b4d9da064b1224315f26c6266b47bd27f0"
+    },
+    {
+      "path": "docs/deliverable-2/evidence/final-release/agent-uat-execution.md",
+      "sha256": "412043b9d204f13e09f46a4efeaa2bea658e30c5a700b2fa5f83bb9c58b9ecda"
+    },
+    {
+      "path": "docs/deliverable-2/evidence/final-release/demo-run-sheet.md",
+      "sha256": "44d9d0717e0f07b4b1691110334b35c291bb7907fcf443c473598799cbdba483"
+    },
+    {
+      "path": "docs/deliverable-2/evidence/final-release/independent-uat-plan.md",
+      "sha256": "76b3254efc53a3f4712caee67b03e3f80316ebd625ea762a0c7e010e3a896dbc"
+    },
+    {
+      "path": "docs/deliverable-2/evidence/final-release/qa-and-dod.md",
+      "sha256": "e7913731775a0eef159ac32ed38d074d292b0b40ccff70d7332c95f75cd2801a"
+    },
+    {
+      "path": "docs/deliverable-2/evidence/final-release/team-contributions.md",
+      "sha256": "cb5955fedb0f077894b3e648749c24be28a0a3c6149b155ac012fbc2c4d662d4"
+    },
+    {
+      "path": "docs/deliverable-2/finish-plan.md",
+      "sha256": "4d6aaee576be6bde419a1272564a1c7fc0a9bc3784a3e1d7c33e1fe3f64da6e1"
+    },
+    {
+      "path": "docs/features.md",
+      "sha256": "f75afbc46b7e75d286d788a057ae59948622b25760d15e68fbe87cc1f59f6a00"
+    },
+    {
+      "path": "docs/sprints/sprint-1/contracts.md",
+      "sha256": "864c2e32db5b62da0ce6f6e5cb0424d93d57ec2cf80367a9f88ddf56757e0e5b"
+    },
+    {
+      "path": "docs/sprints/sprint-2/contracts.md",
+      "sha256": "2556a80b48af5fbbbe1e99e1769d72524340c2205b605f550669f04271b10c0c"
+    },
+    {
+      "path": "docs/sprints/sprint-3/contracts.md",
+      "sha256": "0f421f0eb3c1ff667662fb611610eba12794210835a41957157c125cb0d06c01"
+    },
+    {
+      "path": "docs/srs.md",
+      "sha256": "4e34b935c2e40aef295f360680a9a6faf028698ab8587b14552d73111646b413"
+    },
+    {
+      "path": "docs/system-sds.md",
+      "sha256": "b089d523452c6b6bbe9864e274bb1e705ccdf0ea1334b1df8ae9d086683c2d49"
+    },
+    {
+      "path": "docs/traceability.md",
+      "sha256": "bff0b430ac3cecd352260ea1f04cbd094b43ceb07813229c48c987380a0289ee"
+    }
+  ],
+  "generatorSha256": "b9f1fd0691613eea6e352964035fda7448b94ad0472e1227b45705d080914c46"
+}

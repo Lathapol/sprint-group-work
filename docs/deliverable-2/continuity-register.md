@@ -1,6 +1,6 @@
 # Sprint 1 continuity and change register
 
-Updated 25 November 2026 for #67/#75/#76. Original Sprint 1 reference source `51b57adc1c51d57e23d047d628cf55966e268ad9` and revision `approvals-r44500910145-1` remain identifiable. This is the retained Sprint 1 reference; complete independent acceptance is not inferred. Current candidate is `0334c966c396912dfaf2e309e044753f11d4e47c` / tag `deliverable2-candidate-2026-11-25` / revision `approvals-r45650095303-1`.
+Updated 25 November 2026 for #67/#75/#76; follow-up added 9 December. Original Sprint 1 reference source `51b57adc1c51d57e23d047d628cf55966e268ad9` and revision `approvals-r44500910145-1` remain identifiable. The November rows below retain their original historical scope; complete independent acceptance is not inferred. The newer deployed candidate is main `364f0ca8418d770663202b3235384e072ff0019f`, deployed by run `48334779324` to revision `approvals-r48334779324-1` at 100% traffic.
 
 Original critical journey at the candidate: zero amount400; Requester creates #19; Reviewer claims; blank rejection400; valid rejection persists; owner retrieves Rejected with reason; exactly3 history events. Current main regression also runs the original UI journey. 59 actual candidate API checks plus two real headless UI captures are retained under evidence/candidate. No prior synthetic request was edited or deleted.
 
@@ -18,3 +18,13 @@ Original critical journey at the candidate: zero amount400; Requester creates #1
 | REVIEW-01 / actual PR history | Process evidence, both students | Preserve actual author/reviewer/approval text; brief approvals are not substantive review invented by AI | Peer approvals exist; substantive walkthrough/human contribution evidence remains a limitation | review-chains.json contains actual #77/#78/#79/#81/#85/#86/#88/#89 reviews; final team review remains needed |
 
 Whole-product UAT, Lab 7 and final product completion are not claimed by this checkpoint. Missing verification stays in the requirement/AC matrix and dated finish plan. Current reports distinguish agent-executed developer checks from independent named partner retests.
+
+## Final Delivery follow-up (9 December 2026)
+
+| Change since the November checkpoint | Verified result | Still required |
+|---|---|---|
+| Q02 / F-09 threshold and distinct second Reviewer | PRs #116/#117 merged; #119 deployment-test fix was reviewed by Kittakorn and merged as main `364f0ca8418d770663202b3235384e072ff0019f`. Deployment run #48334779324 passed CI, migration, exact-image deployment and read-only live smoke; revision `approvals-r48334779324-1` receives 100% traffic. | Independent final-version UAT must verify the threshold boundary and distinct second Reviewer. The final assessment tag is deferred until UAT/team acceptance. |
+| F-11 / verification | Local latency, security, persistence, failure/UI and clean-clone evidence is preserved under `deliverable-2/evidence/F11/`. Main candidate CI passed unit/API, E2E and Docker build. | Keep the Mac13 Chromium limitation and four high npm audit findings disclosed; no broad acceptance is inferred from those checks. |
+| Final report package | Draft PDF, report builder, UAT plan, video run sheet, QA/DoD and contribution/review record are in draft PR #120; its CI passed. | Independent UAT and cross-redeploy persistence evidence, final tag, both students' actual video/sign-offs, and final PDF generation/review remain pending. |
+
+Do not overwrite the historical test/version references in the table above. The deployed candidate's identity and scope are recorded in the follow-up and in the current traceability matrix.

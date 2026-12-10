@@ -3,7 +3,7 @@
 **Product:** Workflow and Approval System (university department)
 **Version:** 0.5 (verification status refresh) | **Date:** 9 December 2026 | **Theme:** 5. Workflow and Approval System
 
-Current deployed implementation reference: main `ea972260722f3f56a89f20fb4a34574c7559cd8e`, deployment run `48302141993`, revision `approvals-r48302141993-1`. This specification includes the whole product and retains any unimplemented or unverified targets. Implementation is not equivalent to complete verification or independent UAT acceptance; see the [complete result matrix](traceability.md), [baseline audit](deliverable-2/baseline-audit.md) and [F-11 evidence](deliverable-2/evidence/F11/README.md).
+Current deployed candidate: main `364f0ca8418d770663202b3235384e072ff0019f`, deployment run `48334779324`, revision `approvals-r48334779324-1`, 100% traffic. This specification includes the whole product and retains any unimplemented or unverified targets. The candidate passed CI, migration and read-only live smoke; independent final UAT and submission acceptance remain pending. See the [complete result matrix](traceability.md), [baseline audit](deliverable-2/baseline-audit.md) and [F-11 evidence](deliverable-2/evidence/F11/README.md).
 
 ## 1. Stakeholder problem and context
 
@@ -22,7 +22,7 @@ Each account has exactly one role. There is no administrator role in this produc
 
 ## 3. Scope and exclusions
 
-**In scope (whole product):** authentication and role-based access; request submission with category and amount; reviewer queue and claiming; approve/reject decisions with reasons; append-only history log and visible chronology; return/edit/resubmission; filtering/search; second approval stage; decision summaries; persistence, reproducible delivery and hardening. F-01 through F-08 and F-10 are implemented/deployed. F-09 is implemented in PR #116 and awaits teammate review/integration and release verification; F-11 remains incomplete. No Sprint 2 feature was moved to Sprint 3.
+**In scope (whole product):** authentication and role-based access; request submission with category and amount; reviewer queue and claiming; approve/reject decisions with reasons; append-only history log and visible chronology; return/edit/resubmission; filtering/search; second approval stage; decision summaries; persistence, reproducible delivery and hardening. F-01 through F-11 are present on the deployed candidate above; historical verification and remaining gaps are scoped per version in the traceability matrix. Final independent acceptance is outstanding. No Sprint 2 feature was moved to Sprint 3. Lab 7's F-12 maintenance change is documented separately and is not a new Final Project feature.
 
 **Exclusions:** self-registration, password recovery, email verification, user administration, multiple roles per account, file attachments, email or other notifications, real payment or budget systems, any external API, multi-department support.
 

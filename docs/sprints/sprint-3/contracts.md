@@ -1,6 +1,6 @@
 # Shared engineering and test rules
 
-Contract version 0.3, 9 December 2026. F-09 PR #116 is reviewed/merged and its release automation fix PR #117 is merged; main `ea972260722f3f56a89f20fb4a34574c7559cd8e` deployed successfully and passed live smoke verification. Issue #114 is exercising F-11; local evidence is linked below. The teammate clean-clone check remains outstanding and is not replaced by CI. Requirement references use the existing SRS; historical Sprint 1 contract remains intact.
+Contract version 0.3, 9 December 2026. F-09 PR #116 and release automation fix #117 are reviewed/merged. The F-11 verification changes and retry-safe deployment test fix #119 are merged; candidate main `364f0ca8418d770663202b3235384e072ff0019f` deployed successfully by run #48334779324 to revision `approvals-r48334779324-1` and passed CI/live smoke. Historical clean-clone limitations and remaining independent final acceptance are recorded separately. Requirement references use the existing SRS; historical Sprint 1 contract remains intact.
 
 JSON success envelope `{ data: ... }`; errors `{ error: { code, message, fields? } }`. Existing session/role middleware remains authoritative. Every protected endpoint: anonymous/expired 401, wrong role 403, another Requester's private record 404, unknown ID 404, invalid input 400, state/race conflict 409. Run role/ownership checks before private-data reads or mutations; no passwords/hashes/cookies in resources or logs. Unexpected 500 remains generic.
 
@@ -10,7 +10,7 @@ Each feature DoD: all its AC implemented; meaningful planned unit/API/DB/UI veri
 
 # Sprint 3 contracts
 
-All remaining baseline features F-09/F-10/F-11 are specified below. F-09/F-10 are implemented, reviewed, merged, deployed and live-smoke verified. F-11 work/evidence is tracked in issue #114; a PR is not equivalent to teammate clean-clone verification or independent course acceptance.
+All remaining baseline features F-09/F-10/F-11 are specified below. They are present on the deployed candidate main; CI, migration and live smoke passed for run #48334779324. Historical teammate clean-clone limitations and independent final acceptance remain separate; deployment is not equivalent to course acceptance.
 
 ## F-09 Second-stage approval
 
