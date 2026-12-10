@@ -127,7 +127,8 @@ class Report(BaseDocTemplate):
         self.addPageTemplates(PageTemplate('report',frames=[frame],onPage=self.footer));self.pages_by_key={}
     def footer(self,c,doc):
         c.saveState();c.setStrokeColor(colors.HexColor('#c8d4dd'));c.line(MARGIN,32,WIDTH-MARGIN,32);c.setFont('Body',7);c.setFillColor(colors.HexColor('#456276'))
-        c.drawString(MARGIN,22,'CPE334 / Section 31 / EN-003_P5 / '+('Reviewed checkpoint - not submitted' if self.approved else 'Review copy - not submitted'))
+        footer_label=getattr(self,'footer_label', 'Reviewed checkpoint - not submitted' if self.approved else 'Review copy - not submitted')
+        c.drawString(MARGIN,22,'CPE334 / Section 31 / EN-003_P5 / '+footer_label)
         c.drawRightString(WIDTH-MARGIN,22,f'{doc.page}');c.restoreState()
     def afterFlowable(self,item):
         if hasattr(item,'_toc'):

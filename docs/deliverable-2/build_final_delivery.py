@@ -1,6 +1,6 @@
 """Build the CPE 334 Final Delivery report from versioned repository evidence.
 
-Default output is explicitly a review draft. A submitted edition requires a final
+Default output is a review draft. A submission-ready edition requires a final
 release record, independent UAT, video details, and both students' sign-offs.
 """
 from pathlib import Path
@@ -65,7 +65,7 @@ def build(output: Path, require_complete=False):
     release = json.loads(release_path.read_text(encoding='utf-8')) if release_path.exists() else {}
     common.INPUTS.clear()
     if ready:
-        report_state = 'FINAL CONTENT REVIEW REQUIRED - not submitted'
+        report_state = 'READY FOR SUBMISSION - not yet submitted'
     elif release.get('status') == 'VERIFIED' and uat_check.get('status') == 'PASS':
         approved_ids = {item.get('studentId') for item in signoff_check.get('students', []) if item.get('approved') is True}
         pending = []
@@ -138,11 +138,12 @@ def build(output: Path, require_complete=False):
     story += [common.p('The video is submitted separately through the required YouTube link with view access. A run sheet or placeholder is not video evidence.', 'Caption')]
 
     doc = common.Report(str(output), approved=False)
+    doc.footer_label = 'Ready for submission - not submitted' if ready else 'Review copy - not submitted'
     doc.title = 'CPE 334 Final Project Delivery - Section 31'
     doc.multiBuild(story)
     manifest = {
-        'state': 'review-draft' if ready else 'preparation-draft',
-        'reportStatus': 'final review draft - not submitted' if ready else 'preparation draft - not submitted',
+        'state': 'ready-for-submission' if ready else 'preparation-draft',
+        'reportStatus': 'ready for submission - not yet submitted' if ready else 'preparation draft - not submitted',
         'release': release or None, 'pdf': output.name,
         'pdfSha256': hashlib.sha256(output.read_bytes()).hexdigest(),
         'sectionPages': doc.pages_by_key,

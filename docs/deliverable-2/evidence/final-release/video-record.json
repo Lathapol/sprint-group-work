@@ -5,7 +5,8 @@
   "linkAccessVerified": true,
   "accessCheck": "Unauthenticated watch page returned HTTP 200; YouTube oEmbed returned title and creator.",
   "durationSeconds": 238,
-  "bothStudentsPresentTogether": null,
+  "bothStudentsPresentTogether": true,
+  "presenceConfirmation": "Lathapol confirmed on 10 December 2026 that both students appear together in the published video.",
   "twoReviewerFlowConfirmedByUser": true,
   "timestampIndex": [
     { "seconds": 0, "label": "Local app sign-in page", "verified": true },
