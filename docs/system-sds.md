@@ -1,8 +1,8 @@
 # System-Level Software Design Specification
 
-**Product:** Workflow and Approval System (university department) | **Version:** 0.5 | **Date:** 9 December 2026 | **Issue:** #74 baseline; #114 verification update
+**Product:** Workflow and Approval System (university department) | **Version:** 0.6 | **Date:** 10 December 2026 | **Issue:** #74 baseline; #114 verification and #115 final-release update
 
-Current deployed candidate at main `364f0ca8418d770663202b3235384e072ff0019f`, run `48334779324`, revision `approvals-r48334779324-1`, 100% traffic. CI, migration, exact-image deployment and read-only live smoke passed. Independent final acceptance remains pending. See [SRS](srs.md), [inventory](features.md), [result matrix](traceability.md), and [F-11 verification evidence](deliverable-2/evidence/F11/README.md). Prior v0.1 remains in Git.
+Current deployed candidate at main `9cc3b6c740333a906bf0cff11657e0cb90c73624`, tag `final-delivery-2026-12-10`, run `48479885134`, revision `approvals-r48479885134-1`, 100% traffic. CI, migration, exact-image deployment and read-only live smoke passed. Application source is unchanged from `364f0ca8418d770663202b3235384e072ff0019f`; Kittakorn's six-case UAT self-attestation is recorded in PR #122, with human-run artifacts unavailable. Final PDF/video review and student sign-offs remain pending. See [SRS](srs.md), [inventory](features.md), [result matrix](traceability.md), and [F-11 verification evidence](deliverable-2/evidence/F11/README.md). Prior v0.1 remains in Git.
 
 ## 1. Architecture and modules
 

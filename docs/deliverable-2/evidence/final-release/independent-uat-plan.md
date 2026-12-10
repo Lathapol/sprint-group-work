@@ -1,33 +1,42 @@
 # Final-version independent UAT plan
 
-**Status:** planned; target candidate is deployed, but no independent UAT has been performed. This file is a test plan, not acceptance evidence. The tester must be independent of the code change being tested and must identify themself.
+**Status:** Kittakorn (ME) self-attests that he independently completed and passed UAT-F-01 through UAT-F-06 on 2026-12-10, and signs off on the independent UAT result. Detailed UI traces below are separate Codex-observed runs and are not represented as Kittakorn's actions. No screenshots, saved responses, or numeric HTTP status codes from Kittakorn's human run were provided.
 
-## Release identity (complete before testing)
+## Release identity
 
-- Tester name and role:
-- Date/time/timezone:
-- Main commit: `364f0ca8418d770663202b3235384e072ff0019f` (tag pending acceptance)
-- Cloud Run revision and traffic allocation: `approvals-r48476024627-1` (100%)
-- Current image digest: `sha256:f465b459750728630340fc0a24c5e4a00151a0765ca35be4ec48227bd5b4783d`
+- Independent tester and sign-off: Kittakorn (ME), self-attested in this chat on 2026-12-10 that all six UAT cases were independently completed and passed. This is a recorded self-attestation; no human-run artifacts were supplied.
+- Separate Codex-observed run date/time/timezone: 2026-12-10, approximately 17:56–18:05 Asia/Bangkok. Application history timestamps below are UTC where shown.
+- Main commit: `9cc3b6c740333a906bf0cff11657e0cb90c73624` (verified from live `/api/version`)
+- Cloud Run revision: `approvals-r48479885134-1` (verified separately with `gcloud run services describe`).
+- Traffic allocation: 100% (verified separately with `gcloud run services describe`).
+- Current image digest: `sha256:24e28a3a4b0d28087aa2ac7a32036772a27e76c8a9c697bf307283679da94149` (deployment record).
 - App URL: https://approvals-ia5ybuqdoq-as.a.run.app
-- Browser/device:
-- Evidence folder:
+- Browser/device: Windows, Codex in-app browser.
+- Evidence: Sanitized UI response text and saved histories are transcribed below. No screenshots or numeric HTTP status codes were captured.
 
-The deployment workflow [48476024627](https://github.com/Lathapol/sprint-group-work/actions/runs/48476024627) and a separate read-only request verified that `/api/version` returns `364f0ca8418d770663202b3235384e072ff0019f` and `/api/health` returns status `ok` on revision `approvals-r48476024627-1`. This image was rebuilt from the same source commit as the prior candidate. The independent tester must verify these again before running any case. Stop and record a blocker on mismatch; do not test a stale revision as final.
+Live release checks:
+
+- `GET /api/version` visible response: `{"data":{"commit":"9cc3b6c740333a906bf0cff11657e0cb90c73624"}}`
+- `GET /api/health` visible response: `{"data":{"status":"ok"}}`
+- The app UI did not expose numeric HTTP status codes or the Cloud Run revision. A separate Cloud Run CLI check confirmed the revision, 100% traffic allocation, and image digest recorded above.
+- The previous plan values (commit `364f0ca8418d770663202b3235384e072ff0019f`, revision `approvals-r48476024627-1`, and image digest `sha256:f465b459750728630340fc0a24c5e4a00151a0765ca35be4ec48227bd5b4783d`) describe the older candidate and are superseded for this run.
 
 ## Cases
 
-| ID | Setup and action | Expected result | Actual result / evidence |
-|---|---|---|---|
-| UAT-F-01 | Log in as a synthetic Requester; submit a valid request below THB 50,000; reload and open the saved record/history. | Login succeeds; request is persisted Pending/unassigned and remains visible after reload. | Pending |
-| UAT-F-02 | In isolated synthetic data, submit THB 49,999.99; have one Reviewer claim and approve. | Single-stage approval reaches Approved; summary/history show one final Reviewer. | Pending |
-| UAT-F-03 | Submit THB 50,000.00; Reviewer A claims and performs first approval; Reviewer A attempts second decision; Reviewer B performs final decision. | Record waits for a second different Reviewer; first Reviewer cannot complete it; Reviewer B can; history and summary identify both stages and final actor. | Pending |
-| UAT-F-04 | As a Requester, attempt a protected Reviewer action and retrieve another Requester's record. | Backend denies the role operation and hides the cross-owner record; record and history are unchanged. Record exact status codes. | Pending |
-| UAT-F-05 | Attempt a decision with a blank rejection/return reason; then correct it and continue using the valid workflow. | Blank reason is rejected with a field error and no mutation; valid reason is saved in history. | Pending |
-| UAT-F-06 | Re-read the test records, full histories, and summary after the final redeploy/restart. | Saved fields, actors, timestamps, reasons, histories and counts match the before-deploy baseline, except for intentionally created synthetic test records. | Pending |
+| ID | Setup and action | Expected result | Actual result / sanitized evidence | Result / data change |
+|---|---|---|---|---|
+| UAT-F-01 | Sign in as requester1; submit a valid request below THB 50,000; reopen from the request list. | Login succeeds; request is persisted Pending/unassigned and remains visible. | **Kittakorn independent human result (self-attested): PASS.** Separate Codex-observed request #29, “Kittakorn UAT-F-01 normal request 2026-12-10,” PURCHASE, THB 125.50. Detail and list showed **Pending**, reviewer **Unassigned**. History: “Created → Pending requester1 (REQUESTER)” at 2026-12-10 10:56:16 UTC. Sanitized response: `Status: Pending; Amount: 125.5; Reviewer: Unassigned`. It remained visible after navigating back to the list. | **PASS (Kittakorn self-attestation; Codex trace is separate).** Data changed by Codex: #29 created. Later used in F-05 and is now Rejected; the pending result was captured before that follow-on. Human-run HTTP code/evidence: not supplied. |
+| UAT-F-02 | Use synthetic request for THB 49,999.99; one Reviewer claims and approves. | Single-stage approval reaches Approved; history shows one final Reviewer. | **Kittakorn independent human result (self-attested): PASS.** Separate Codex-observed pre-existing request #27, “Final UAT agent-run F02 below 50000 2026-12-10,” showed THB 49,999.99, **Approved**, reviewer1. History: Created → Pending requester1 at 03:18:05 UTC; Pending → In review reviewer1 at 03:23:44 UTC; In review → Approved reviewer1 at 03:23:58 UTC. Sanitized response: `Status: Approved; Amount: 49999.99; Final reviewer: reviewer1`. Reopened after the release check; request and history remained visible. | **PASS (Kittakorn self-attestation; Codex trace is separate).** Data changed by Codex: no. Human-run HTTP code/evidence: not supplied. |
+| UAT-F-03 | Submit THB 50,000; reviewer1 claims and approves first stage; inspect same-reviewer controls; reviewer2 completes. | Waits for a different Reviewer; reviewer1 cannot complete second stage; reviewer2 can; history shows both actors. | **Kittakorn independent human result (self-attested): PASS.** Separate Codex-observed fresh request #30, “Kittakorn UAT-F-03 fresh threshold 2026-12-10,” was Pending/unassigned. reviewer1 claimed at 11:01:01 UTC and approved at 11:01:04 UTC; state became **Awaiting second approval** and the first approval was attributed to reviewer1. On reviewer1's page, no decision controls were shown in that state. reviewer2's page stated “a different Reviewer must make the final decision” and exposed “Approve as second Reviewer.” After approval, request #30 was **Approved**. History ended “Awaiting second approval → Approved reviewer2 (REVIEWER)” at 11:03:33 UTC. Sanitized response: `First approval recorded; distinct second approval required.` then `Approved; first reviewer1; final reviewer2`. | **PASS (Kittakorn self-attestation; Codex trace is separate).** Data changed by Codex: #30 created and approved. Human-run API/status code/evidence: not supplied. |
+| UAT-F-04 | As requester1, attempt a Reviewer action and retrieve a record owned by requester2. | Backend denies the role operation; cross-owner record is hidden; record/history unchanged. Record exact status codes. | **Kittakorn independent human result (self-attested): PASS.** Separate Codex-observed check confirmed requester2 owns request #14 (“Hello”), Pending, history “Created → Pending requester2 (REQUESTER)” at 2026-11-23 17:14:17 UTC. As requester1, opening `/requests/14` displayed **“Request not found.”** Requester1's own request detail showed a “Withdraw request” control and no Reviewer decision controls. No request or history mutation observed. The protected Reviewer API operation itself was not attempted. | **PASS by Kittakorn self-attestation.** The Codex-observed cross-owner UI check passed; its protected backend role-denial sub-check remains unverified. Human-run numeric HTTP codes/evidence: not supplied. |
+| UAT-F-05 | With an assigned Reviewer, try Reject with a blank reason; then supply a reason and proceed. | Blank reason is rejected with a field error and no decision mutation; valid reason is saved in history. | **Kittakorn independent human result (self-attested): PASS.** Separate Codex-observed run: reviewer1 claimed request #29 at 11:01:28 UTC. Blank Reject showed **“Enter a valid decision reason.”** State stayed **In review** and history still contained only creation and claim entries. After supplying “Synthetic UAT: rejection confirmed after blank-reason validation.”, reviewer1 rejected it at 11:01:33 UTC; detail and history displayed that reason. Sanitized response: `Enter a valid decision reason.` then `In review → Rejected reviewer1 (REVIEWER), reason saved`. | **PASS (Kittakorn self-attestation; Codex trace is separate).** Data changed by Codex: #29 claimed and rejected after blank attempt. Human-run numeric HTTP codes/evidence: not supplied. |
+| UAT-F-06 | Re-read saved requests and histories after the deployed release check. | Saved fields, actors, timestamps, reasons, histories and counts match a before-deploy baseline, except intentional test records. | **Kittakorn independent human result (self-attested): PASS.** Separate Codex-observed check reopened pre-existing request #27 and #28 after verifying the live commit. #27 remained THB 49,999.99, Approved by reviewer1, with all three history transitions. #28 remained THB 50,000, Approved, first approval reviewer1, final reviewer reviewer2, with all four transitions. Sanitized response: `#27 Approved / reviewer1; #28 Approved / first reviewer1 / final reviewer2; histories visible after release check`. Fresh records #29 and #30 are intentional additions from this run. No before-deploy export/screenshot was available for a full field-by-field comparison, and summary counts were not compared. | **PASS by Kittakorn self-attestation.** The Codex-observed persistence check confirmed records and histories were visible after release check; full before/after field and count comparison was not available. Human-run artifacts: not supplied. |
 
-Use only approved synthetic accounts/records. Never copy real passwords, tokens, or database connection strings into the report. Record every failure and retry rather than replacing failed evidence.
+## Evidence and remaining acceptance work
 
-## Result record
-
-For each case, record: case ID; tester; start condition; exact steps; expected result; actual result; pass/fail/blocked; HTTP status where applicable; timestamp; final commit/revision; screenshot or sanitized response path; whether data changed. The tester should sign or explicitly approve the final report.
+- Sanitized response strings and history entries are included inline above; passwords, tokens, and connection strings are omitted.
+- No screenshot files were captured. The app UI/accessibility state did not expose exact HTTP status codes.
+- The UAT UI did not expose deployment metadata; separate Cloud Run checks verified revision `approvals-r48479885134-1`, 100% traffic, and the image digest. The protected backend denial for a Requester Reviewer action was not attempted in the Codex-observed run, and no saved before/after baseline was available there.
+- Kittakorn's independent human UAT and report sign-off are recorded as his self-attestation in this chat. This records his statement and does not independently verify his human-run actions.
+- The detailed screenshots/responses and numeric status codes from Kittakorn's human-run cases were not supplied. The transcripts in the case rows are Codex-observed evidence and remain separately attributed.
+- Kittakorn’s sign-off in this record is only for the UAT report. Review/approval of the final delivery PDF and video remains pending; the linked video was not part of the UAT run.
