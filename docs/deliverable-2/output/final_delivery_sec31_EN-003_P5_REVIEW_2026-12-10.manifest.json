@@ -20,7 +20,7 @@
     "uatVerification": "Kittakorn's six-case independent human self-attestation is recorded in PR #122; human-run screenshots/responses were not supplied."
   },
   "pdf": "final_delivery_sec31_EN-003_P5_REVIEW_2026-12-10.pdf",
-  "pdfSha256": "13af992a7b7cae70564da4b73d0b2e90f2bd8761f839a48219d326d106e0ff4f",
+  "pdfSha256": "042ac78809eeba460727740a33887a52b92eaf7c1443ad3cfeb4662ed8bed53a",
   "sectionPages": {
     "contents": 2,
     "part-a": 4,
@@ -59,7 +59,7 @@
     },
     {
       "path": "docs/deliverable-2/continuity-register.md",
-      "sha256": "7406170223d42b71f2748bb4bd6cdea8f0aa94c22d4052735c17941fb8cd166a"
+      "sha256": "1a5b640dd04428333c725de2fc127a8e38705df1dd40633a9a18f4f04585d6c2"
     },
     {
       "path": "docs/deliverable-2/evidence/F07/README.md",
@@ -71,31 +71,31 @@
     },
     {
       "path": "docs/deliverable-2/evidence/final-release/agent-uat-execution.md",
-      "sha256": "e2ca47ee32f96ffbeaa152353b82ab48cc5c41f08090c06421600f5e44aa54c4"
+      "sha256": "0d19f22a97d791ea5103b3a60cd87fe083310f952248744d23b48c8b80399da8"
     },
     {
       "path": "docs/deliverable-2/evidence/final-release/independent-uat-plan.md",
-      "sha256": "979d9d6f9b23fd8271dfef3654b6fc6309512efde1592ebea3362b4ae43f7a55"
+      "sha256": "697aa86f11a94da17cb5b93a9001d83b8e4dafdbf862c27656fa9cc2c6b3162b"
     },
     {
       "path": "docs/deliverable-2/evidence/final-release/independent-uat-report.md",
-      "sha256": "c768c1bf4f1f2f135b99b379ca7474f1936d60ddc7e9fb9748f47265575f10aa"
+      "sha256": "dc6d8d292220c1c745f89b24c40815784524a9b693f79c45fbf1fd245b69feb0"
     },
     {
       "path": "docs/deliverable-2/evidence/final-release/qa-and-dod.md",
-      "sha256": "bb078c7a0823c20b218b1b6d45e5f783d0565a4fae5bc8984d4877c66daf5ac5"
+      "sha256": "5cb040963c82eba61c19d1e31d6970490d77c5b404985b296924c74891626fcd"
     },
     {
       "path": "docs/deliverable-2/evidence/final-release/README.md",
-      "sha256": "78e212b1966ec82f543cdc97192487ceaa3a1bb9232a4ff0e2ba9a666d09be6f"
+      "sha256": "40ffefab9a62e61b6b7894daebf196ee4ed8435aba16a5d7c494571ed248ab6e"
     },
     {
       "path": "docs/deliverable-2/evidence/final-release/student-signoffs.md",
-      "sha256": "f1854d809d750184b5da6223cc9e820859cece9f756b27ad47d998ddab4adf20"
+      "sha256": "41f214d4c4a083b965b912c50f0d65fff941b51e91e92d60844f649db53e1f7a"
     },
     {
       "path": "docs/deliverable-2/evidence/final-release/team-contributions.md",
-      "sha256": "67612d7eff03f28f7784566f390245b9c53831d8e6daf17d49b6e694b5366228"
+      "sha256": "593c863f3362e4ba29da026f5d3c72360b7ca98d5c74fd478e1e9c7488784806"
     },
     {
       "path": "docs/deliverable-2/evidence/final-release/video-record.md",
@@ -103,11 +103,11 @@
     },
     {
       "path": "docs/deliverable-2/finish-plan.md",
-      "sha256": "829f05439c48e27111eec0781c7d2554b684da34176a8b64ae52be1749cfe835"
+      "sha256": "df62e84d0676a2f4e0d79a5ada53715957a8ad15aeb8e031e868a6fa0b66d874"
     },
     {
       "path": "docs/features.md",
-      "sha256": "7610bf4045a49bb23aea1e973952c8e69be0108887bbe551a97fdd115aa553e9"
+      "sha256": "d94c5a8f03a983fb2ee51d49fb3ef3c02a0925d7f48faec5042a864596fadc53"
     },
     {
       "path": "docs/sprints/sprint-1/contracts.md",
@@ -123,20 +123,20 @@
     },
     {
       "path": "docs/srs.md",
-      "sha256": "6503d5e4d8cb4fa10592416578a4f267bdf0ac087bdbf97ddeab1aa5753fe067"
+      "sha256": "04bf3a026a07c46528aa21f8eed5268b6fa3e133557eccd12d360ca9a462ec41"
     },
     {
       "path": "docs/system-sds.md",
-      "sha256": "f0a12055779f015c574604ad4fa1f9801ce67c2fd37fc7967d60acb3f5020c67"
+      "sha256": "ec1c9ff54347856ef56c2c8c92b2009fa41983df1d021f805e659bbb12f59845"
     },
     {
       "path": "docs/traceability.md",
-      "sha256": "a3bb67b3ff989128d688fbeeae7dbd74b5d84860793259f15f19021c9ecc36d0"
+      "sha256": "dec59efca8774a087432e68acd8dbef6a4bfe512547822831c0e35e11e5708a4"
     },
     {
       "path": "README.md",
       "sha256": "860c7fd6a00c321eb59564283fec3f135719a21d82d149dbb3bd4be121567182"
     }
   ],
-  "generatorSha256": "5dc336570e339c4b0562d9e743143eaa1c77f63b5621e7e66a71cc0f708a79d8"
+  "generatorSha256": "c3f3a45057f69944b613620d3ad82f95eba1655541f9266287acf9134e4cf4b6"
 }

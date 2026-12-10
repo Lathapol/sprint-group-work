@@ -39,4 +39,4 @@ Live release checks:
 - Within this UAT trace, the target Cloud Run revision, traffic allocation and image digest were not independently checked. Separate deployment evidence is recorded in the final-release section. The direct backend denial for a Requester Reviewer action and a full before/after persistence baseline also remain unverified in these traces.
 - Kittakorn's independent human UAT and report sign-off are recorded as his self-attestation in this chat. This records his statement and does not independently verify his human-run actions.
 - The detailed screenshots/responses and numeric status codes from Kittakorn's human-run cases were not supplied. The transcripts in the case rows are Codex-observed evidence and remain separately attributed.
-- Review/approval of the final delivery PDF and video remains pending; the video was not provided for this run.
+- At the time of this UAT run, final delivery PDF/video approval was pending; subsequent team-confirmed approvals are recorded separately in `student-signoffs.md`. The video was not part of the UAT run.
