@@ -6,48 +6,48 @@
     "commit": "364f0ca8418d770663202b3235384e072ff0019f",
     "tag": null,
     "url": "https://approvals-ia5ybuqdoq-as.a.run.app",
-    "revision": "approvals-r48334779324-1",
+    "revision": "approvals-r48476024627-1",
     "trafficPercent": 100,
     "ci": "PASS",
     "migration": "PASS",
-    "imageDigest": "sha256:5fd99b05346a81a054b7dc33c3e06f8ef1e78a13f19c4902f361737596e88493",
+    "imageDigest": "sha256:f465b459750728630340fc0a24c5e4a00151a0765ca35be4ec48227bd5b4783d",
     "health": "PASS",
     "version": "PASS",
-    "deploymentRun": "https://github.com/Lathapol/sprint-group-work/actions/runs/48334779324",
-    "deployedAt": "2026-12-09T22:27:52+07:00",
+    "deploymentRun": "https://github.com/Lathapol/sprint-group-work/actions/runs/48476024627",
+    "deployedAt": "2026-12-10T05:04:24Z",
     "smokeTest": "PASS"
   },
   "pdf": "final_delivery_sec31_EN-003_P5_REVIEW.pdf",
-  "pdfSha256": "a368ecb9466cafef6a3a0d350614b1c96df1eddfa13a4b99e9e758feacfee020",
+  "pdfSha256": "255c32a69fb2d015d6bcded99bd878425b78f9692f9590741caa5b8004e31c98",
   "sectionPages": {
     "contents": 2,
     "part-a": 4,
     "a-features": 4,
     "a-release": 6,
-    "a-agent-uat": 7,
-    "a-uat": 10,
-    "a-f11": 11,
-    "part-b": 14,
-    "b-continuity": 14,
-    "b-plan": 17,
-    "b-team": 20,
-    "b-tdd": 22,
-    "b-ai": 23,
-    "part-c": 26,
-    "c-srs": 26,
-    "c-features": 32,
-    "c-sds": 35,
-    "c-s1": 41,
-    "c-s2": 46,
-    "c-s3": 50,
-    "c-matrix": 53,
-    "part-d": 68,
-    "d-qa": 68,
-    "d-agent-uat": 70,
-    "d-uat": 73,
-    "d-setup": 74,
-    "part-e": 77,
-    "e-video": 77
+    "a-agent-uat": 8,
+    "a-uat": 11,
+    "a-f11": 12,
+    "part-b": 15,
+    "b-continuity": 15,
+    "b-plan": 18,
+    "b-team": 21,
+    "b-tdd": 23,
+    "b-ai": 24,
+    "part-c": 27,
+    "c-srs": 27,
+    "c-features": 33,
+    "c-sds": 36,
+    "c-s1": 42,
+    "c-s2": 47,
+    "c-s3": 51,
+    "c-matrix": 54,
+    "part-d": 69,
+    "d-qa": 69,
+    "d-agent-uat": 71,
+    "d-uat": 75,
+    "d-setup": 76,
+    "part-e": 79,
+    "e-video": 79
   },
   "sourceFiles": [
     {
@@ -72,11 +72,11 @@
     },
     {
       "path": "docs/deliverable-2/evidence/final-release/README.md",
-      "sha256": "bc5f0e51fccbf22e4a840d00e5d2f2058c69cd6ffa17d3326b0904fc502e6ea0"
+      "sha256": "5d96904e37161d0814a14fe03ca8f5b4d9da064b1224315f26c6266b47bd27f0"
     },
     {
       "path": "docs/deliverable-2/evidence/final-release/agent-uat-execution.md",
-      "sha256": "420208beea3488765debae2fcb452d77bd2e2453c2ad6a6f4c2ca0c1fd21541f"
+      "sha256": "412043b9d204f13e09f46a4efeaa2bea658e30c5a700b2fa5f83bb9c58b9ecda"
     },
     {
       "path": "docs/deliverable-2/evidence/final-release/demo-run-sheet.md",
@@ -84,11 +84,11 @@
     },
     {
       "path": "docs/deliverable-2/evidence/final-release/independent-uat-plan.md",
-      "sha256": "c92fc6817f72e6d772d56e3fb5f2fa58140384c6e7c6e407c7e4566f124390c4"
+      "sha256": "76b3254efc53a3f4712caee67b03e3f80316ebd625ea762a0c7e010e3a896dbc"
     },
     {
       "path": "docs/deliverable-2/evidence/final-release/qa-and-dod.md",
-      "sha256": "e4f7853d340e5e38679d96c71f045b3062bad579d9da7fb2da62d25394357a31"
+      "sha256": "e7913731775a0eef159ac32ed38d074d292b0b40ccff70d7332c95f75cd2801a"
     },
     {
       "path": "docs/deliverable-2/evidence/final-release/team-contributions.md",
@@ -96,7 +96,7 @@
     },
     {
       "path": "docs/deliverable-2/finish-plan.md",
-      "sha256": "e25c0c106250e694613550754236444c7c501c953bfd3793394e6644efdf8b93"
+      "sha256": "4d6aaee576be6bde419a1272564a1c7fc0a9bc3784a3e1d7c33e1fe3f64da6e1"
     },
     {
       "path": "docs/features.md",

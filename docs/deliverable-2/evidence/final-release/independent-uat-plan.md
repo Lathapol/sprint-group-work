@@ -7,12 +7,13 @@
 - Tester name and role:
 - Date/time/timezone:
 - Main commit: `364f0ca8418d770663202b3235384e072ff0019f` (tag pending acceptance)
-- Cloud Run revision and traffic allocation: `approvals-r48334779324-1` (100%)
+- Cloud Run revision and traffic allocation: `approvals-r48476024627-1` (100%)
+- Current image digest: `sha256:f465b459750728630340fc0a24c5e4a00151a0765ca35be4ec48227bd5b4783d`
 - App URL: https://approvals-ia5ybuqdoq-as.a.run.app
 - Browser/device:
 - Evidence folder:
 
-The deployment workflow and a separate read-only request verified that `/api/version` returns `364f0ca8418d770663202b3235384e072ff0019f` and `/api/health` returns status `ok`. The independent tester must verify these again before running any case. Stop and record a blocker on mismatch; do not test a stale revision as final.
+The deployment workflow [48476024627](https://github.com/Lathapol/sprint-group-work/actions/runs/48476024627) and a separate read-only request verified that `/api/version` returns `364f0ca8418d770663202b3235384e072ff0019f` and `/api/health` returns status `ok` on revision `approvals-r48476024627-1`. This image was rebuilt from the same source commit as the prior candidate. The independent tester must verify these again before running any case. Stop and record a blocker on mismatch; do not test a stale revision as final.
 
 ## Cases
 
