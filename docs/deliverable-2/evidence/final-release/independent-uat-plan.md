@@ -38,4 +38,5 @@ Live release checks:
 - No screenshot files were captured. The app UI/accessibility state did not expose exact HTTP status codes.
 - The requested Cloud Run revision, traffic allocation, image digest, direct backend denial for a Requester Reviewer action, and full before/after persistence baseline remain unverified.
 - The tester-independence requirement in this plan remains unresolved. Codex operated the UI; Kittakorn entered account logins and is named at the user's request. A qualified independent tester must review/perform the required checks and identify themself before formal acceptance.
-- Kittakorn must explicitly review and approve the final report. Review/approval of the final delivery PDF and video is still pending; the video was not provided for this run.
+- **Lathapol sign-off:** Lathapol stated on 2026-12-10: “I accept this project as done now.” This records Lathapol's individual project acceptance only.
+- **Still pending:** Kittakorn's independent UAT and explicit sign-off; Kittakorn's review of the final report; and both students' review/sign-off of the final delivery PDF and video. The video was not provided for this run. Lathapol's sign-off does not close these items or change the partial/unverified case results above.
